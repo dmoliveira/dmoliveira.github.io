@@ -33,7 +33,7 @@ test('global search, exact tags, sorting and saved projects work on mobile', asy
   await page.locator('[data-scope=saved]').click();
   await page.reload();
   await expect(page.getByRole('article')).toHaveCount(1);
-  await expect(page.getByText('Verso')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Verso', exact: true })).toBeVisible();
   await expect(page.getByRole('button',{name:'List view'})).toHaveAttribute('aria-pressed','true');
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
   await page.getByRole('button', {name:'Remove Verso from saved'}).click();
@@ -133,4 +133,71 @@ test('the skyline animates automatically, remembers pause and respects reduced m
   await expect(page.locator('#motion')).toBeHidden();
   await expect(page.locator('.skyline img')).toBeVisible();
   expect(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.endsWith('/tram.webp')))).toBe(false);
+});
+
+test('3D shelf follows filters and shares the selected book, including through previews', async ({page}) => {
+  await page.goto('/?category=games&sort=name');
+  const first = page.getByRole('article').first();
+  const second = page.getByRole('article').nth(1);
+  const firstTitle = await first.locator('h2').innerText();
+  const secondTitle = await second.locator('h2').innerText();
+  const secondUrl = await second.locator('.primary').getAttribute('href');
+  const id = await second.getAttribute('data-id');
+  if (await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))) {
+    await expect(page.locator('.book-stage > canvas')).toHaveAttribute('data-engine', /three\.js/);
+  }
+  await page.getByRole('button', {name:'Explore in 3D'}).click();
+  const reader = page.locator('#reader');
+  await expect(reader.locator('#book-name')).toHaveText(firstTitle);
+  await page.keyboard.press('ArrowRight');
+  await expect(reader.locator('#book-name')).toHaveText(secondTitle);
+  expect(new URL(page.url()).searchParams.get('book')).toBe(id);
+  await page.reload();
+  await expect(reader).toBeVisible();
+  await expect(reader.getByRole('link', {name:'Open project'})).toHaveAttribute('href', secondUrl!);
+  await reader.getByRole('button', {name:'Pause rotation'}).click();
+  await reader.getByRole('button', {name:'Resume rotation'}).click();
+  await reader.getByRole('button', {name:'Flip book'}).click();
+  await expect(reader.getByRole('button', {name:'Resume rotation'})).toBeVisible();
+  await reader.getByRole('button', {name:'Preview'}).click();
+  await expect(page.locator('#preview')).toHaveAccessibleName(secondTitle);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#preview')).toBeHidden();
+  await expect(reader).toBeVisible();
+  await reader.getByRole('button', {name:'Previous book'}).click();
+  await expect(reader.locator('#book-name')).toHaveText(firstTitle);
+  await page.keyboard.press('Escape');
+  await expect(reader).toBeHidden();
+  await expect(page).not.toHaveURL(/view=3d/);
+  await expect(page.getByRole('button', {name:'Games', exact:true})).toHaveAttribute('aria-pressed', 'true');
+  await page.goto(`/?view=3d&book=${id}`);
+  await expect(reader.locator('#book-name')).toHaveText(secondTitle);
+});
+
+test('the shelf remains rotatable without WebGL or automatic animation', async ({page}) => {
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await page.setViewportSize({width: 375, height: 812});
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = new Proxy(getContext, {
+      apply: (fn, canvas, args) => args[0] === 'webgl2' ? null : Reflect.apply(fn, canvas, args),
+    });
+  });
+  await page.goto('/?view=3d&category=computer-vision');
+  const reader = page.locator('#reader');
+  const book = reader.locator('.paper-book');
+  await expect(book).toBeVisible();
+  await expect(reader.locator('#spin-book')).toBeHidden();
+  await expect(reader.locator('#book-next')).toBeDisabled();
+  const before = await book.getAttribute('style');
+  await reader.getByRole('button', {name:'Flip book'}).click();
+  await expect(book).not.toHaveAttribute('style', before!);
+  const flipped = await book.getAttribute('style');
+  const bounds = (await reader.locator('.book-stage').boundingBox())!;
+  await page.mouse.move(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(bounds.x + bounds.width * .8, bounds.y + bounds.height / 2, {steps: 6});
+  await page.mouse.up();
+  await expect(book).not.toHaveAttribute('style', flipped!);
+  expect(await reader.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });

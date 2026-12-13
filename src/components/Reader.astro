@@ -1,0 +1,29 @@
+---
+import { ArrowRight, ArrowUpRight, Box, Eye, Pause, Play, X } from '@lucide/astro';
+---
+<dialog id="reader" aria-labelledby="reader-heading">
+  <div class="reader-layout">
+    <div class="reader-bar">
+      <Box size={20} aria-hidden="true" />
+      <h2 id="reader-heading">3D library</h2>
+      <span id="book-count"></span>
+      <button class="icon-button" type="button" aria-label="Pause rotation" title="Pause rotation" id="spin-book">
+        <Pause size={14} fill="currentColor" aria-hidden="true"/>
+        <Play size={14} fill="currentColor" aria-hidden="true"/>
+      </button>
+      <button class="icon-button" type="button" aria-label="Close 3D library" id="close-reader" autofocus><X size={20}/></button>
+    </div>
+    <div class="reader-stage"></div>
+    <div class="reader-info">
+      <div>
+        <div id="book-topic"></div>
+        <h3 id="book-name"></h3>
+      </div>
+      <div class="reader-links">
+        <button id="book-preview" type="button"><Eye size={16} aria-hidden="true"/>Preview</button>
+        <a id="book-page">Details<ArrowRight size={15} aria-hidden="true" /></a>
+        <a id="book-open" target="_blank" rel="noopener"><span>Open project</span><ArrowUpRight size={16} aria-hidden="true"/></a>
+      </div>
+    </div>
+  </div>
+</dialog>

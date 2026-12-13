@@ -9,7 +9,10 @@ import Card from '../components/Card.astro';
 import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
 import Preview from '../components/Preview.astro';
+import Shelf from '../components/Shelf.astro';
+import Reader from '../components/Reader.astro';
 import '../style.css';
+import '../shelf.css';
 
 const observatory = projects.find(p => p.repo === 'coding-agent-observability');
 const vision = projects.find(p => p.repo === 'my-cv-public');
@@ -39,19 +42,22 @@ const icons: Record<string, typeof Bot> = {
       </div>
       <Masthead />
       <div class="wrap intro">
-        <h1>Project library</h1>
-        <p id="subtitle">AI systems, developer tools and applied research.</p>
-        <div class="discovery interactive">
-          <div class="field">
-            <Search size={19} aria-hidden="true" />
-            <input id="query" type="search" placeholder="Search projects, tools or tags…" aria-label="Search all projects" autocomplete="off" spellcheck="false" enterkeyhint="go" />
-            <button id="clear" class="icon-button" aria-label="Clear search" type="button" hidden><X size={16} /></button>
-            <kbd>/</kbd>
+        <div class="lead">
+          <h1>Project library</h1>
+          <p id="subtitle">AI systems, developer tools and applied research.</p>
+          <div class="discovery interactive">
+            <div class="field">
+              <Search size={19} aria-hidden="true" />
+              <input id="query" type="search" placeholder="Search projects or tags…" aria-label="Search all projects" autocomplete="off" spellcheck="false" enterkeyhint="go" />
+              <button id="clear" class="icon-button" aria-label="Clear search" type="button" hidden><X size={16} /></button>
+              <kbd>/</kbd>
+            </div>
+            <button type="button" id="tour" aria-haspopup="dialog" title="Preview a project from the current selection">
+              <Shuffle size={17} aria-hidden="true" /><span>Surprise me</span>
+            </button>
           </div>
-          <button type="button" id="tour" aria-haspopup="dialog" title="Preview a project from the current selection">
-            <Shuffle size={17} aria-hidden="true" /><span>Surprise me</span>
-          </button>
         </div>
+        <div class="shelf-home"><Shelf /></div>
         <button type="button" id="motion" class="icon-button interactive" aria-label="Pause animation" hidden>
           <Pause size={14} fill="currentColor" aria-hidden="true" class="pause"/>
           <Play size={14} fill="currentColor" aria-hidden="true" class="play"/>
@@ -130,6 +136,7 @@ const icons: Record<string, typeof Bot> = {
       </section>
     </main>
     <Preview />
+    <Reader />
     <footer class="wrap">
       <a href={github} target="_blank" rel="noopener">{name} <ArrowUpRight size={15} aria-hidden="true"/></a>
       <a href={`${cv}#recognition`} class="research" target="_blank" rel="noopener">Research & talks <ArrowUpRight size={15} aria-hidden="true"/></a>

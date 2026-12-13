@@ -356,6 +356,10 @@ dialog button:disabled { opacity: .35; cursor: default; }
   .about summary { font-size: 14px; }
   footer.wrap { margin-top: 24px; }
 }
+@media (max-width: 640px), (min-width: 761px) and (max-width: 1140px) {
+  #tour { width: 48px; padding: 0; }
+  #tour span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
   .skyline { width: 100%; mask-image: none; }
@@ -377,8 +381,6 @@ dialog button:disabled { opacity: .35; cursor: default; }
   .discovery { margin-top: 20px; gap: 8px; }
   .discovery .field { height: 48px; padding-inline: 12px 7px; gap: 8px; }
   .field input { font-size: 16px; }
-  #tour { width: 48px; padding: 0; }
-  #tour span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #categories { flex-wrap: wrap; gap: 7px; }
   .chip { height: 40px; padding-inline: 11px; font-size: 12px; gap: 5px; }
   .actions { gap: 8px; }

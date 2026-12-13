@@ -1,6 +1,6 @@
 # Project library
 
-[Professional work](https://dmoliveira.github.io/) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
+[Professional work](https://dmoliveira.github.io/) · [3D library](https://dmoliveira.github.io/?view=3d) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
 
 One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser. Press `/` to search. Choose **Preview** for a screenshot and use the arrow keys to browse. **Details** and the copy-link button share the project's permanent page.
 
@@ -35,6 +35,12 @@ example-repo:
 ## Discovery and sharing
 
 Each project has a static `/projects/<repo>/` page. Add `summary`, `question` and `answer` to provide context beyond the card. `headline` defaults to `title`; `summary` defaults to `description`. The build generates the canonical links, JSON-LD, social cards, [sitemap](https://dmoliveira.github.io/sitemap.xml) and [plain-text directory](https://dmoliveira.github.io/llms.txt). Filter URLs resolve to the gallery canonical. Existing `/?project=<repo>` links still open the quick preview.
+
+## 3D shelf
+
+Drag a book to rotate it or select a side book to bring it forward. **Explore in 3D** opens the large reader. Use the arrows to browse the current search results, flip the cover to read the back, or open a preview. Dragging or flipping stops the automatic rotation; use the play button to resume. Share the address bar URL to reopen that selection (`?view=3d&book=<repo>`).
+
+`src/shelf.ts` manages the camera poses, selection and input. `src/book-scene.ts` uses Three.js WebGLRenderer, rounded meshes, directional lights and raycasting. `src/jacket.ts` prints the catalog artwork, title, category and description onto textures shared with the CSS 3D fallback. Only the books in view keep their GPU textures. The motion preference applies to both the shelf and the Melbourne scene.
 
 ## Artwork
 

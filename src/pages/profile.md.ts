@@ -54,7 +54,7 @@ ${banner}
 
 At REA Group, I led engineering for a real estate AI assistant. At SEEK, I built personalised job search and co-authored research on recommendation systems.
 
-**[Explore all ${projects.length} projects →](${base}/?collection=all)** &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [Research & talks](${cv}#recognition) &nbsp; · &nbsp; [LinkedIn](${linkedin})
+**[Browse in 3D →](${base}/?view=3d)** &nbsp; · &nbsp; [All ${projects.length} projects](${base}/?collection=all) &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [Research & talks](${cv}#recognition) &nbsp; · &nbsp; [LinkedIn](${linkedin})
 
 ## Selected work
 

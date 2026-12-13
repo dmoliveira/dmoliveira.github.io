@@ -6,7 +6,7 @@ const header = document.querySelector('header')!;
 const canvas = header.querySelector('canvas')!;
 const poster = header.querySelector('img')!;
 const toggle = document.querySelector<HTMLButtonElement>('#motion')!;
-const dialog = document.querySelector('dialog')!;
+const dialogs = document.querySelectorAll('dialog');
 let visible = false;
 let loading = false;
 let scene: Awaited<ReturnType<typeof createSkyline>> | undefined;
@@ -28,10 +28,10 @@ function tick(now: number) {
 
 async function sync() {
   const playing = enabled();
-  toggle.hidden = reduced.matches || canvas.hidden;
+  toggle.hidden = reduced.matches;
   toggle.title = playing ? 'Pause animation' : 'Play animation';
   toggle.setAttribute('aria-label', toggle.title);
-  if (!playing || !visible || document.hidden || dialog.open) {
+  if (!playing || !visible || document.hidden || [...dialogs].some(dialog => dialog.open)) {
     cancelAnimationFrame(frame);
     last = frame = 0;
     return;
@@ -52,7 +52,7 @@ async function sync() {
       }).observe(canvas);
       sync();
     } catch {
-      canvas.hidden = toggle.hidden = true;
+      canvas.hidden = true;
     }
   }
 }
@@ -63,7 +63,8 @@ toggle.onclick = () => {
   sync();
 };
 new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(header);
-new MutationObserver(sync).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+const observer = new MutationObserver(sync);
+dialogs.forEach(dialog => observer.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
 document.addEventListener('visibilitychange', sync);
 reduced.addEventListener('change', sync);
 

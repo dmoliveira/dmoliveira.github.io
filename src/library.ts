@@ -1,8 +1,11 @@
+import { createShelf } from './shelf';
+
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const buttons = (selector: string) => [...document.querySelectorAll<HTMLButtonElement>(selector)];
 const root = document.documentElement;
 const grid = get('#projects');
 const query = get<HTMLInputElement>('#query');
+const searchHint = query.placeholder;
 const tour = get<HTMLButtonElement>('#tour');
 const sort = get<HTMLSelectElement>('#sort');
 const scopes = [...document.querySelectorAll<HTMLAnchorElement>('[data-scope]')];
@@ -21,6 +24,8 @@ const cards = [...grid.querySelectorAll('article')].map(el => ({
 }));
 type Project = typeof cards[number];
 const dialog = get<HTMLDialogElement>('#preview');
+const reader = get<HTMLDialogElement>('#reader');
+const shelf = createShelf<Project>(remember);
 let selected: Project | undefined;
 let visible: Project[] = [];
 
@@ -69,7 +74,7 @@ function render() {
       : scope !== 'all' && parent !== scope);
     chip.setAttribute('aria-pressed', String(filter === category));
   }
-  query.placeholder = category || tag || scope === 'experiments' || scope === 'saved' ? 'Search this selection…' : 'Search projects, tools or tags…';
+  query.placeholder = category || tag || scope === 'experiments' || scope === 'saved' ? 'Search this selection…' : searchHint;
   query.setAttribute('aria-label', query.placeholder.slice(0, -1));
   get('#clear').hidden = !query.value;
   get('kbd').hidden = !!query.value;
@@ -98,6 +103,7 @@ function render() {
   const filtering = Boolean(category || query.value || tag);
   const count = visible.length;
   tour.disabled = count === 0;
+  shelf.update(visible);
   const result = get('#result');
   result.textContent = `${count} project${count === 1 ? '' : 's'}${tag ? ` tagged “${tag}”` : ''}`;
   get('#reset').hidden = !filtering;
@@ -114,6 +120,7 @@ function update(push = false) {
   if (tag) params.set('tag', tag);
   if (query.value) params.set('q', query.value);
   if (sort.value !== 'featured') params.set('sort', sort.value);
+  shelf.writeView(params);
   const path = params.size ? `/?${params}` : '/';
   history[push ? 'pushState' : 'replaceState'](null, '', path);
   render();
@@ -123,15 +130,19 @@ function fromURL() {
   const chip = filters.find(b => b.dataset.filter === params.get('category'));
   const tab = scopes.find(a => a.dataset.scope === params.get('collection'));
   const project = cards.find(c => c.id === params.get('project'));
+  const in3D = params.get('view') === '3d';
+  const book = in3D ? cards.find(c => c.id === params.get('book')) : undefined;
   category = chip?.dataset.filter ?? '';
   tag = params.get('tag') ?? '';
   query.value = params.get('q') ?? '';
-  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : project?.collection ?? 'professional');
+  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : book?.collection ?? project?.collection ?? 'professional');
   if (category && !['all', 'saved', chip?.dataset.parent].includes(scope)) category = '';
   sort.value = params.get('sort') ?? 'featured';
   if (!sort.value) sort.value = 'featured';
   globalSearch = false;
   render();
+  if (in3D) shelf.show(book?.id);
+  else if (reader.open) reader.close();
   if (project && !project.el.hidden) showPreview(project, false);
   else if (dialog.open) dialog.close();
 }
@@ -185,6 +196,7 @@ document.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight') step(1);
     return;
   }
+  if (reader.open) return;
   if (event.key === '/' && event.target !== query && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
     query.focus();
