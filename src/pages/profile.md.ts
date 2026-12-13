@@ -50,9 +50,9 @@ export function GET() {
   return new Response(`<!-- Generated from dmoliveira.github.io/projects.yml -->
 ${banner}
 
-**Senior Engineering Manager / Principal AI** · Search, recommendations and AI agents
+**Engineering leadership & applied AI** · 10+ years in machine learning
 
-At REA Group, I led engineering for a real estate AI assistant. At SEEK, I built personalised job search and co-authored research on recommendation systems.
+I set technical direction, mentor engineers and lead teams that take AI systems from research to production. My work spans personalised search, recommender systems, computer vision and AI agents.
 
 **[Browse in 3D →](${base}/?view=3d)** &nbsp; · &nbsp; [All ${projects.length} projects](${base}/?collection=all) &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [Research & talks](${cv}#recognition) &nbsp; · &nbsp; [LinkedIn](${linkedin})
 

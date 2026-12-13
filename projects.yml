@@ -21,11 +21,12 @@ my-cv-public:
   artwork: A detection box highlights solar panels on a house surrounded by gum trees.
   category: computer-vision
   description: Identify 45+ property features from photos and listing descriptions.
-  summary: At REA Group, I designed a vision language model that combines listing photos and text to identify more than 45 property features in real time.
+  summary: I designed a vision-language model that combines listing photos and text to identify more than 45 property features in real time.
   question: Can the model find a feature the listing never mentions?
   answer: Yes. A rooftop photo can show solar panels even when the written description leaves them out. The model uses both sources of evidence. I led the work from data labelling through evaluation and real-time serving. The case study shows exterior and living room examples, including a pool and a fireplace.
   tags: [Vision LLM, Case study]
   path: cv/human/#listing-features
+  previewSelector: '#listing-features .project-art'
   cover: vision
   featured: true
 

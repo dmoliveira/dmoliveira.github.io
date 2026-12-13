@@ -30,7 +30,7 @@ example-repo:
 | Experiments | `games`, `learning`, `personal`, `other` |
 
 - Use `path: guide/#demo` for a specific destination inside a Pages site, or `hidden: true` to exclude it.
-- Use `previewPath: '?view=compare'` to capture a different view for the screenshot. Previews load only first-party resources.
+- Use `previewPath: '?view=compare'` to capture a different view, or `previewSelector: '#demo'` to capture a single element. Previews load only first-party resources.
 - For an illustration, add `public/covers/<repo>.webp` or set `cover` to a different filename without the extension. Use a 2:1 crop at 960 × 480. Screenshots appear in the preview dialog and provide fallback covers for new sites.
 - Set `focus` to reposition the illustration on the narrower book cover and inside plate (0 = left, 50 = centre, 100 = right).
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.

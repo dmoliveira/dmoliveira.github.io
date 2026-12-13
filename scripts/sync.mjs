@@ -41,9 +41,10 @@ for (let page = 1; ; page++) {
 }
 if (!queue.length) throw Error('No public Pages repositories found; refusing to publish an empty library.');
 
-async function capture(browser, url, output) {
+async function capture(browser, url, output, selector) {
   const page = await browser.newPage({
     viewport: { width: 1152, height: 690 }, reducedMotion: 'reduce', serviceWorkers: 'block',
+    deviceScaleFactor: selector ? 2 : 1,
     locale: 'en-AU', timezoneId: 'Australia/Melbourne',
   });
   try {
@@ -52,9 +53,10 @@ async function capture(browser, url, output) {
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     const response = await page.goto(url, { waitUntil: 'load', timeout: 20000 });
     if (!response?.ok()) throw Error(`Navigation returned ${response?.status()}`);
-    if (url.includes('#')) {
-      const target = page.locator(new URL(url).hash);
-      await target.scrollIntoViewIfNeeded({ timeout: 3000 });
+    const focus = selector || new URL(url).hash;
+    if (focus) {
+      const target = page.locator(focus);
+      await target.scrollIntoViewIfNeeded({ timeout: 10000 });
       await target.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     }
     // Stylesheets and client-rendered guides can request their artwork after load.
@@ -63,8 +65,9 @@ async function capture(browser, url, output) {
       if (error.name !== 'TimeoutError') throw error;
     });
     await page.evaluate(() => document.fonts.ready);
-    const png = await page.screenshot({ animations: 'disabled', timeout: 10000 });
-    await sharp(png).resize(800).webp({ quality: 86 }).toFile(output);
+    const view = selector ? page.locator(selector) : page;
+    const png = await view.screenshot({ animations: 'disabled', timeout: 10000 });
+    await sharp(png).resize(800, 479, { position: 'top' }).webp({ quality: 86 }).toFile(output);
   } finally {
     await page.close();
   }
@@ -93,7 +96,7 @@ async function inspect({ name, pushed_at, description, language, topics }) {
   browser ??= chromium.launch({ channel: process.env.CHROME_CHANNEL });
   try {
     const preview = config.previewPath ? `${origin}/${name}/${config.previewPath}` : url;
-    await capture(await browser, preview, file);
+    await capture(await browser, preview, file, config.previewSelector);
   } catch (error) {
     console.warn(`${name}: screenshot unavailable: ${error.message}`);
   }
