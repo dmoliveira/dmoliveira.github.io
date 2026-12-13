@@ -2,7 +2,7 @@
 
 [Professional work](https://dmoliveira.github.io/) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
 
-One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser.
+One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser. Press `/` to search. Choose **Preview** for a screenshot, use the arrow keys to browse the current selection, or copy a project link to share it.
 
 ## Update a project
 
@@ -23,9 +23,13 @@ example-repo:
 | Experiments | `games`, `learning`, `personal`, `other` |
 
 - Use `path: guide/#demo` for a specific destination inside a Pages site, or `hidden: true` to exclude it.
-- For a custom illustration, place a 2.56:1 WebP in `public/covers/` and set `cover` to its filename without the extension. Otherwise a live site's screenshot is used.
+- For an illustration, add `public/covers/<repo>.webp` or set `cover` to a different filename without the extension. Use a 2:1 crop at 960 × 480. Screenshots appear in the preview dialog and provide fallback covers for new sites.
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.
 - The profile introduction and table layout live in [src/pages/profile.md.ts](src/pages/profile.md.ts). The profile README is generated; edit the source here.
+
+## Artwork
+
+The Melbourne banner and project covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
 
 ## Publishing
 

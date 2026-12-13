@@ -3,7 +3,7 @@
 coding-agent-observability:
   title: AI Observatory
   category: agents
-  description: Trace coding agents locally and inspect tool calls, latency and token costs.
+  description: Trace coding agents locally, from tool calls to latency and token costs.
   tags: [OpenTelemetry, Langfuse]
   cover: observatory
   featured: true
@@ -11,7 +11,7 @@ coding-agent-observability:
 my-cv-public:
   title: Real-time computer vision
   category: computer-vision
-  description: How a vision model identifies 45+ property features from photos and listing text.
+  description: Identify 45+ property features from photos and listing descriptions.
   tags: [Vision LLM, Case study]
   path: cv/human/#listing-features
   cover: vision
@@ -20,7 +20,7 @@ my-cv-public:
 top-research-venues:
   title: VenueAtlas
   category: research
-  description: Find conferences and journals in computer science, AI and data science.
+  description: Find conferences and journals in AI, computing and data science.
   tags: [Research, Publications]
   cover: atlas
   featured: true
@@ -28,7 +28,7 @@ top-research-venues:
 ailoop:
   title: ailoop
   category: agents
-  description: Run repeatable AI workflows in the terminal with pause, resume and saved state.
+  description: Run repeatable AI workflows in the terminal and resume where you left off.
   tags: [Python, Automation]
   cover: loop
   featured: true

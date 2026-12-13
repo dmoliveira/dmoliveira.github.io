@@ -36,20 +36,22 @@ export const projects = [...ordered]
     const category = entry.category ?? 'other';
     if (!Object.hasOwn(categories, category)) throw Error(`${repo}: unknown category ${category}`);
     const source = `${github}/${repo}`;
-    const cover = entry.cover ? `/covers/${entry.cover}.webp` : `/previews/${repo}.webp`;
-    const image = existsSync(`public${cover}`) ? cover : null;
-    if (entry.cover && !image) throw Error(`${repo}: missing cover ${cover}`);
+    const cover = `/covers/${entry.cover ?? repo}.webp`;
+    const screenshot = `/previews/${repo}.webp`;
+    const illustrated = existsSync(`public${cover}`);
+    const preview = site.live && existsSync(`public${screenshot}`) ? screenshot : null;
+    if (entry.cover && !illustrated) throw Error(`${repo}: missing cover ${cover}`);
     const { collection } = categories[category];
     if (entry.featured && collection !== 'professional') {
       throw Error(`${repo}: only professional work can be featured on the profile`);
     }
     return {
-      repo, category, collection, image, source, live: site.live, pushed: site.pushed,
+      repo, category, collection, source, live: site.live, pushed: site.pushed,
+      image: illustrated ? cover : preview, preview, illustrated,
       url: site.live ? `${base}/${repo}/${entry.path ?? ''}` : source,
       title: entry.title ?? repo.replace(/[-_]/g, ' '),
       description: entry.description ?? site.description ?? `Explore ${repo}.`,
       tags: entry.tags ?? site.tags ?? [],
-      illustrated: Boolean(entry.cover),
       featured: Boolean(entry.featured),
     };
   });

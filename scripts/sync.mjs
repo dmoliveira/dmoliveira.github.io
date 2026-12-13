@@ -50,6 +50,11 @@ async function capture(browser, url, output) {
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
     await page.goto(url, { waitUntil: 'load', timeout: 20000 });
     await page.evaluate(() => document.fonts.ready);
+    if (url.includes('#')) {
+      const target = page.locator(new URL(url).hash);
+      await target.scrollIntoViewIfNeeded({ timeout: 3000 });
+      await target.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+    }
     const png = await page.screenshot({ animations: 'disabled', timeout: 10000 });
     await sharp(png).resize(800).webp({ quality: 86 }).toFile(output);
   } finally {
@@ -76,7 +81,7 @@ async function inspect({ name, pushed_at, description, language, topics }) {
     site.live = previous[name]?.live ?? false;
   }
   sites[name] = site;
-  if (!site.live || config.cover || (previous[name]?.pushed === pushed_at && existsSync(file))) return;
+  if (!site.live || (previous[name]?.pushed === pushed_at && existsSync(file))) return;
   browser ??= chromium.launch({ channel: process.env.CHROME_CHANNEL });
   try {
     await capture(await browser, url, file);

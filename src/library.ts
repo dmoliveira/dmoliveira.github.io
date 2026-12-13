@@ -13,8 +13,14 @@ const cards = [...grid.querySelectorAll('article')].map(el => ({
   el, id: el.dataset.id!, title: el.dataset.title!, updated: el.dataset.updated!,
   category: el.dataset.category!, collection: el.dataset.collection!,
   tags: [...el.querySelectorAll('.tag')].map(tag => tag.textContent),
-  haystack: normalize(el.dataset.search!), save: el.querySelector('button')!,
+  haystack: normalize(el.dataset.search!), save: el.querySelector<HTMLButtonElement>('.save')!,
+  link: el.querySelector<HTMLAnchorElement>('.primary')!,
+  preview: el.querySelector<HTMLButtonElement>('.preview')!,
 }));
+type Project = typeof cards[number];
+const dialog = get<HTMLDialogElement>('#preview');
+let selected: Project | undefined;
+let visible: Project[] = [];
 
 function readIds(key: string): string[] {
   try {
@@ -66,7 +72,7 @@ function render() {
       : scope !== 'all' && parent !== scope);
     chip.setAttribute('aria-pressed', String(filter === category));
   }
-  query.placeholder = category || tag || scope === 'experiments' || scope === 'saved' ? 'Search this selection…' : 'Search all projects…';
+  query.placeholder = category || tag || scope === 'experiments' || scope === 'saved' ? 'Search this selection…' : 'Search projects, tools or tags…';
   query.setAttribute('aria-label', query.placeholder.slice(0, -1));
   get('#clear').hidden = !query.value;
   get('kbd').hidden = !!query.value;
@@ -79,13 +85,13 @@ function render() {
     const rank = (id: string) => recent.includes(id) ? recent.indexOf(id) : Infinity;
     ordered.sort((a,b) => rank(a.id) - rank(b.id));
   }
-  let count = 0;
+  visible = [];
   ordered.forEach((card, index) => {
     const { el, id, save } = card;
     const matches = scope === 'all' || scope === card.collection || (scope === 'saved' && saved.has(id));
     el.hidden = !matches || (!!category && category !== card.category)
       || (!!tag && !card.tags.includes(tag)) || !terms.every(t => card.haystack.includes(t));
-    if (!el.hidden) count++;
+    if (!el.hidden) visible.push(card);
     save.setAttribute('aria-pressed', String(saved.has(id)));
     save.title = saved.has(id) ? 'Remove from saved' : 'Save project';
     save.setAttribute('aria-label', saved.has(id) ? `Remove ${card.title} from saved` : `Save ${card.title}`);
@@ -93,9 +99,9 @@ function render() {
     if (grid.children[index] !== el) grid.insertBefore(el, grid.children[index]);
   });
   const filtering = Boolean(category || query.value || tag);
+  const count = visible.length;
   const result = get('#result');
   result.textContent = `${count} project${count === 1 ? '' : 's'}${tag ? ` tagged “${tag}”` : ''}`;
-  result.classList.toggle('sr', !filtering);
   get('#reset').hidden = !filtering;
   empty.hidden = count !== 0;
   const noBookmarks = scope === 'saved' && saved.size === 0;
@@ -118,15 +124,18 @@ function fromURL() {
   const params = new URLSearchParams(location.search);
   const chip = filters.find(b => b.dataset.filter === params.get('category'));
   const tab = scopes.find(a => a.dataset.scope === params.get('collection'));
+  const project = cards.find(c => c.id === params.get('project'));
   category = chip?.dataset.filter ?? '';
   tag = params.get('tag') ?? '';
   query.value = params.get('q') ?? '';
-  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : 'professional');
+  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : project?.collection ?? 'professional');
   if (category && !['all', 'saved', chip?.dataset.parent].includes(scope)) category = '';
   sort.value = params.get('sort') ?? 'featured';
   if (!sort.value) sort.value = 'featured';
   globalSearch = false;
   render();
+  if (project && !project.el.hidden) showPreview(project, false);
+  else if (dialog.open) dialog.close();
 }
 window.addEventListener('popstate', fromURL);
 scopes.forEach(tab => tab.onclick = event => {
@@ -135,6 +144,7 @@ scopes.forEach(tab => tab.onclick = event => {
   scope = tab.dataset.scope!;
   category = '';
   tag = '';
+  get('#categories').scrollLeft = 0;
   query.value = '';
   globalSearch = false;
   update(true);
@@ -159,23 +169,112 @@ get('#clear').onclick = () => { query.value = ''; search(); query.focus(); };
 get('#reset').onclick = () => { category = ''; tag = ''; query.value = ''; search(); };
 sort.onchange = () => update();
 document.addEventListener('keydown', event => {
+  if (dialog.open) {
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
+    return;
+  }
   if (event.key === '/' && event.target !== query && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
     query.focus();
     query.select();
   }
 });
+
+function remember(card: Project) {
+  recent = [card.id, ...recent.filter(id => id !== card.id)];
+  store('opened', JSON.stringify(recent));
+  if (sort.value === 'opened') requestAnimationFrame(render);
+}
+
+function toggleSave(card: Project) {
+  if (saved.has(card.id)) saved.delete(card.id); else saved.add(card.id);
+  store('saved', JSON.stringify([...saved]));
+  render();
+}
+
+function showPreview(card: Project, writeURL = true) {
+  selected = card;
+  const { el, link, title, save } = card;
+  get('#position').textContent = `${visible.indexOf(card)+1} / ${visible.length}`;
+  for (const button of buttons('#previous, #next')) button.disabled = visible.length < 2;
+  const image = new Image();
+  const picture = el.dataset.preview || el.querySelector('img')?.src;
+  const frame = get('#preview-image');
+  frame.hidden = !picture;
+  if (picture) {
+    image.alt = el.dataset.preview ? `Screenshot of ${title}` : '';
+    image.src = picture;
+    frame.replaceChildren(image);
+  }
+  get('#preview-title').textContent = title;
+  get('#preview-description').textContent = el.querySelector('p')!.textContent;
+  const date = new Date(card.updated).toLocaleDateString('en-AU', { day:'numeric', month:'short', year:'numeric' });
+  get('#preview-topic').textContent = `${el.dataset.topic}  ·  Updated ${date}`;
+  get<HTMLAnchorElement>('#open-project').href = link.href;
+  get('#open-project span').textContent = el.dataset.live === 'yes' ? 'Open project' : 'Open repository';
+  const source = el.querySelector<HTMLAnchorElement>('.source');
+  const secondary = get<HTMLAnchorElement>('#open-source');
+  secondary.hidden = !source;
+  if (source) {
+    secondary.href = source.href;
+    secondary.textContent = source.title === 'Full CV' ? 'Full CV' : 'Source code';
+  }
+  const bookmark = get('#save-preview');
+  bookmark.title = save.title;
+  bookmark.setAttribute('aria-label', save.title);
+  bookmark.setAttribute('aria-pressed', String(saved.has(card.id)));
+  get('#copy-status').textContent = '';
+  if (!dialog.open) dialog.showModal();
+  if (writeURL) {
+    const url = new URL(location.href);
+    url.searchParams.set('project', card.id);
+    history.replaceState(null, '', url);
+  }
+}
+
+function step(direction: number) {
+  if (selected && visible.length > 1) {
+    const index = (visible.indexOf(selected) + direction + visible.length) % visible.length;
+    showPreview(visible[index]);
+  }
+}
+get('#previous').onclick = () => step(-1);
+get('#next').onclick = () => step(1);
+get('#close').onclick = () => dialog.close();
+get('#open-project').onclick = () => { if (selected) remember(selected); };
+get('#save-preview').onclick = () => {
+  if (!selected) return;
+  toggleSave(selected);
+  if (selected.el.hidden) dialog.close();
+  else showPreview(selected, false);
+};
+get('#copy-link').onclick = async () => {
+  if (!selected) return;
+  const link = `${location.origin}/?project=${encodeURIComponent(selected.id)}`;
+  const status = get('#copy-status');
+  try {
+    await navigator.clipboard.writeText(link);
+    status.textContent = 'Project link copied';
+  } catch {
+    status.textContent = link;
+  }
+};
+dialog.onclick = event => {
+  if (event.target === dialog) dialog.close();
+};
+dialog.onclose = () => {
+  const removed = selected?.el.hidden;
+  selected = undefined;
+  update();
+  if (removed) get('[data-scope="saved"]').focus();
+};
 for (const card of cards) {
   card.save.onclick = () => {
-    if (saved.has(card.id)) saved.delete(card.id); else saved.add(card.id);
-    store('saved', JSON.stringify([...saved]));
-    render();
+    toggleSave(card);
     if (card.el.hidden) get('[data-scope="saved"]').focus();
   };
-  card.el.querySelector('a.primary')!.addEventListener('click', () => {
-    recent = [card.id, ...recent.filter(id => id !== card.id)];
-    store('opened', JSON.stringify(recent));
-    if (sort.value === 'opened') requestAnimationFrame(render);
-  });
+  card.preview.onclick = () => showPreview(card);
+  card.link.addEventListener('click', () => remember(card));
 }
 fromURL();

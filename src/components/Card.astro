@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Bookmark, CodeXml, Gamepad2, SquareTerminal } from '@lucide/astro';
+import { ArrowUpRight, Bookmark, CodeXml, Eye, Gamepad2, SquareTerminal } from '@lucide/astro';
 import { categories, cv, type Card } from '../catalog';
 
 interface Props { project: Card; position: number }
@@ -9,10 +9,11 @@ const Fallback = p.category === 'games' ? Gamepad2 : SquareTerminal;
 ---
 <article data-id={p.repo} data-category={p.category} data-collection={p.collection}
          data-updated={p.pushed} data-title={p.title}
+         data-topic={category} data-preview={p.preview} data-live={p.live ? 'yes' : 'no'}
          data-search={[p.title, p.repo, p.description, category, ...p.tags].join(' ')}>
   <div class:list={['art', { screenshot: p.image && !p.illustrated }]}>
     {p.image ? (
-      <img src={p.image} alt="" width="800" height={p.illustrated ? 313 : 479}
+      <img src={p.image} alt="" width={p.illustrated ? 960 : 800} height={p.illustrated ? 480 : 479}
            loading={position < 3 ? 'eager' : 'lazy'} decoding="async" />
     ) : <Fallback size={58} stroke-width={1.3} aria-hidden="true" />}
   </div>
@@ -32,13 +33,18 @@ const Fallback = p.category === 'games' ? Gamepad2 : SquareTerminal;
       <div class="tags">
         {p.tags.map(tag => <a class="tag" href={`?collection=all&tag=${encodeURIComponent(tag)}`}>{tag}</a>)}
       </div>
-      {p.live && p.repo === 'my-cv-public' ? (
-        <a href={cv} class="source" target="_blank" rel="noopener">Full CV <ArrowUpRight size={14} aria-hidden="true" /></a>
-      ) : p.live ? (
-        <a href={p.source} aria-label={`Source code for ${p.title}`} title={`GitHub · ${p.repo}`} class="source" target="_blank" rel="noopener">
-          <CodeXml size={16} aria-hidden="true" /><span>Source</span>
-        </a>
-      ) : <span class="repo-only">GitHub only</span>}
+      <div class="card-actions">
+        {p.live && p.repo === 'my-cv-public' ? (
+          <a href={cv} class="source" title="Full CV" aria-label="Full CV" target="_blank" rel="noopener">CV</a>
+        ) : p.live ? (
+          <a href={p.source} aria-label={`Source code for ${p.title}`} title={`GitHub · ${p.repo}`} class="source" target="_blank" rel="noopener">
+            <CodeXml size={17} aria-hidden="true" />
+          </a>
+        ) : <span class="repo-only">GitHub</span>}
+        <button type="button" class="preview interactive" aria-label={`Preview ${p.title}`} title="Quick preview" aria-haspopup="dialog">
+          <Eye size={16} aria-hidden="true" /><span>Preview</span>
+        </button>
+      </div>
     </div>
   </div>
 </article>

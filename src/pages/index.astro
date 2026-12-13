@@ -1,21 +1,21 @@
 ---
 import {
-  ArrowDownUp, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Bot, ChevronDown,
+  ArrowDownUp, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Bot, BriefcaseBusiness, ChevronDown,
   FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Moon,
   ScanEye, Search, Shapes, SquareTerminal, Sun, X,
 } from '@lucide/astro';
 import { base, cv, github, groups, linkedin, name, projects } from '../catalog';
 import Card from '../components/Card.astro';
-import Signal from '../components/Signal.astro';
+import Preview from '../components/Preview.astro';
 import '../style.css';
 
 const title = `Project library · ${name}`;
 const description = 'Explore Diego Marinho de Oliveira’s AI engineering projects, computer vision case studies, developer tools, research guides and experiments.';
 const scopes = [
-  { id: 'professional', label: 'Professional' },
-  { id: 'experiments', label: 'Experiments' },
-  { id: 'all', label: 'All projects' },
-  { id: 'saved', label: 'Saved' },
+  { id: 'professional', label: 'Professional', Icon: BriefcaseBusiness },
+  { id: 'experiments', label: 'Experiments', Icon: FlaskConical },
+  { id: 'all', label: 'All projects', Icon: Layers },
+  { id: 'saved', label: 'Saved', Icon: Bookmark },
 ];
 const icons: Record<string, typeof Bot> = {
   agents: Bot, 'computer-vision': ScanEye, tools: SquareTerminal, research: Library,
@@ -36,7 +36,8 @@ const icons: Record<string, typeof Bot> = {
     <meta property="og:type" content="website" />
     <meta property="og:url" content={`${base}/`} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${base}/library.png`} />
+    <meta property="og:image" content={`${base}/library.png?v=2`} />
+    <meta property="og:image:alt" content="Diego's project library, illustrated with the Melbourne skyline at dusk" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       const root = document.documentElement;
@@ -50,11 +51,15 @@ const icons: Record<string, typeof Bot> = {
   <body id="top">
     <a class="skip" href="#projects">Skip to projects</a>
     <header>
+      <picture class="skyline" aria-hidden="true">
+        <source media="(max-width: 740px)" srcset="/melbourne-small.webp"/>
+        <img src="/melbourne.webp" alt="" width="2400" height="960" fetchpriority="high" />
+      </picture>
       <div class="wrap masthead">
         <a href="/" class="identity" aria-label={`${name} · Project library`}>
           <svg viewBox="0 0 52 32" width="45" height="28" aria-hidden="true">
             <path fill="currentColor" fill-rule="evenodd" d="M1 2h10a14 14 0 1 1 0 28H1zm6 5.5v17h4a8.5 8.5 0 1 0 0-17z"/>
-            <path fill="var(--accent)" d="M27 30V2h5.7L39 14l6.3-12H51v28h-5.8V13.3L39 24.4l-6.2-11.1V30z"/>
+            <path fill="#ffcf90" d="M27 30V2h5.7L39 14l6.3-12H51v28h-5.8V13.3L39 24.4l-6.2-11.1V30z"/>
           </svg>
           <span>Diego Marinho<span class="surname"> de Oliveira</span></span>
         </a>
@@ -67,45 +72,29 @@ const icons: Record<string, typeof Bot> = {
           </button>
         </nav>
       </div>
+      <div class="wrap intro">
+        <h1>Project library</h1>
+        <p id="subtitle">AI systems, developer tools and applied research.</p>
+        <div class="field interactive">
+          <Search size={19} aria-hidden="true" />
+          <input id="query" type="search" placeholder="Search projects, tools or tags…" aria-label="Search all projects" autocomplete="off" spellcheck="false" />
+          <button id="clear" class="icon-button" aria-label="Clear search" type="button" hidden><X size={16} /></button>
+          <kbd>/</kbd>
+        </div>
+      </div>
     </header>
     <main class="wrap">
-      <div class="intro">
-        <div>
-          <h1>Project library<span>.</span></h1>
-          <p id="subtitle">AI systems, developer tools and applied research.</p>
-        </div>
-        <Signal/>
-      </div>
       <div class="controls interactive">
         <div class="toolbar">
           <nav id="collections" aria-label="Project collections">
-            {scopes.map(({ id, label }) =>
+            {scopes.map(({ id, label, Icon }) =>
               <a data-scope={id} href={`?collection=${id}`} aria-current={id === 'professional' ? 'page' : undefined}>
-                {id === 'saved' && <Bookmark size={16} aria-hidden="true" />}
-                {id === 'experiments' && <FlaskConical size={16} aria-hidden="true" />}
+                <Icon size={17} aria-hidden="true" />
                 <span>{label}</span>
                 <small>{projects.filter(p => id === 'all' || p.collection === id).length}</small>
               </a>
             )}
           </nav>
-          <div class="field">
-            <Search size={18} aria-hidden="true" />
-            <input id="query" type="search" placeholder="Search all projects…" aria-label="Search all projects" autocomplete="off" spellcheck="false" />
-            <button id="clear" class="icon-button" aria-label="Clear search" type="button" hidden><X size={16} /></button>
-            <kbd>/</kbd>
-          </div>
-        </div>
-        <div class="filters">
-          <div id="categories" role="group" aria-label="Categories">
-            <button type="button" class="chip" data-filter="" aria-pressed="true"><Layers size={15} aria-hidden="true" />All</button>
-            {groups.map(([key, info]) => {
-              const Icon = icons[key];
-              return <button class="chip" type="button" data-filter={key} data-parent={info.collection}
-                        aria-pressed="false" hidden={info.collection !== 'professional'}>
-                <Icon size={16} aria-hidden="true" />{info.title}
-              </button>;
-            })}
-          </div>
           <div class="actions">
             <label class="sort">
               <ArrowDownUp size={16} aria-hidden="true"/>
@@ -124,9 +113,21 @@ const icons: Record<string, typeof Bot> = {
             </div>
           </div>
         </div>
-        <div class="feedback">
-          <span id="result" class="sr" role="status"></span>
-          <button id="reset" type="button" hidden>Clear filters <X size={14}/></button>
+        <div class="filters">
+          <div id="categories" role="group" aria-label="Categories">
+            <button type="button" class="chip" data-filter="" aria-pressed="true">All</button>
+            {groups.map(([key, info]) => {
+              const Icon = icons[key];
+              return <button class="chip" type="button" data-filter={key} data-parent={info.collection}
+                        aria-pressed="false" hidden={info.collection !== 'professional'}>
+                <Icon size={16} aria-hidden="true" />{info.title}
+              </button>;
+            })}
+          </div>
+          <div class="feedback">
+            <span id="result" role="status"></span>
+            <button id="reset" type="button" hidden>Clear filters <X size={14}/></button>
+          </div>
         </div>
       </div>
       <section id="projects" tabindex="-1" aria-label="Projects">
@@ -137,8 +138,10 @@ const icons: Record<string, typeof Bot> = {
         <a href="?collection=all">Browse all projects <ArrowUpRight size={16} /></a>
       </div>
     </main>
+    <Preview />
     <footer class="wrap">
-      <a href={github} target="_blank" rel="noopener">{name}</a>
+      <a href={github} target="_blank" rel="noopener">{name} <ArrowUpRight size={15} aria-hidden="true"/></a>
+      <a href={`${cv}#recognition`} class="research" target="_blank" rel="noopener">Research & talks <ArrowUpRight size={15} aria-hidden="true"/></a>
       <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true"/></a>
     </footer>
     <script src="../library.ts"></script>

@@ -1,0 +1,24 @@
+---
+import { ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X } from '@lucide/astro';
+---
+<dialog id="preview" aria-labelledby="preview-title" aria-describedby="preview-description">
+  <div class="preview-bar">
+    <button class="icon-button" type="button" id="previous" aria-label="Previous project"><ChevronLeft size={18} /></button>
+    <span id="position"></span>
+    <button class="icon-button" type="button" id="next" aria-label="Next project"><ChevronRight size={18} /></button>
+    <button class="icon-button" type="button" id="close" aria-label="Close preview" autofocus><X size={20} /></button>
+  </div>
+  <div id="preview-image"></div>
+  <div class="preview-body">
+    <div id="preview-topic"></div>
+    <h2 id="preview-title" aria-live="polite"></h2>
+    <p id="preview-description"></p>
+    <div class="preview-actions">
+      <a id="open-project" target="_blank" rel="noopener"><span></span><ArrowUpRight size={16} aria-hidden="true"/></a>
+      <a id="open-source" target="_blank" rel="noopener"></a>
+      <button class="icon-button" id="copy-link" type="button" aria-label="Copy project link" title="Copy project link"><Link size={18}/></button>
+      <button class="icon-button save" id="save-preview" type="button" aria-label="Save project" aria-pressed="false"><Bookmark size={18}/></button>
+    </div>
+    <span id="copy-status" role="status"></span>
+  </div>
+</dialog>

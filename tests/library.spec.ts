@@ -54,3 +54,26 @@ test('every card and image resolves to the same destination as the profile', asy
   }
   expect(profile.split('## Selected work')[1].split('</table>')[0]).not.toMatch(/ai-word-puzzle|play-sudoku-online/);
 });
+
+test('previews use screenshots, follow the filtered order and reopen from shared links', async ({page}) => {
+  await page.goto('/?category=games&sort=name');
+  const games = page.getByRole('article');
+  const firstTitle = await games.first().locator('h2').innerText();
+  const secondTitle = await games.nth(1).locator('h2').innerText();
+  const secondUrl = await games.nth(1).locator('.primary').getAttribute('href');
+  await games.first().getByRole('button', {name: `Preview ${firstTitle}`}).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toHaveAccessibleName(firstTitle);
+  await expect(dialog.locator('img')).toHaveAttribute('src', /^\/previews\//);
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog).toHaveAccessibleName(secondTitle);
+  await expect(dialog.getByRole('link', {name:'Open project'})).toHaveAttribute('href', secondUrl!);
+  const id = new URL(page.url()).searchParams.get('project');
+  await page.goto(`/?project=${id}`);
+  await expect(dialog).toHaveAccessibleName(secondTitle);
+  await dialog.getByRole('button', {name:'Save project'}).click();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+  await expect(page).toHaveURL(/\/\?collection=experiments$/);
+  await expect(page.getByRole('button', {name:`Remove ${secondTitle} from saved`})).toBeVisible();
+});

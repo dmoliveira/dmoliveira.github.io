@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { base, cv, groups, linkedin, name, projects, type Card } from '../catalog';
 
 // Plain text from future GitHub API discoveries must stay text in Markdown and HTML.
@@ -5,12 +7,18 @@ function escape(text: string) {
   return text.replace(/[&<>"`*_[\]|\\]/g, char => `&#${char.charCodeAt(0)};`);
 }
 
+// GitHub proxies README images. Change the URL only when the illustration changes.
+function image(path: string) {
+  const hash = createHash('sha256').update(readFileSync(`public${path}`)).digest('hex').slice(0, 10);
+  return `${base}${path}?v=${hash}`;
+}
+
 function card(p: Card) {
-  const cover = p.image ? `<img src="${base}${p.image}" alt="" width="420"><br><br>` : '';
-  const tags = p.tags.map(tag => `<code>${escape(tag)}</code>`).join(' ');
+  const cover = p.image ? `<img src="${image(p.image)}" alt="" width="440"><br><br>` : '';
+  const tags = p.tags.map(tag => `<a href="${base}/?collection=all&amp;tag=${encodeURIComponent(tag)}"><code>${escape(tag)}</code></a>`).join(' ');
   return `<td width="50%" valign="top">
 <a href="${p.url}">${cover}<strong>${escape(p.title)} ↗</strong></a><br>
-${escape(p.description)}<br><br>${tags}
+${escape(p.description)}<br><br>${tags} · <a href="${base}/?project=${p.repo}">Preview</a>
 </td>`;
 }
 
@@ -29,14 +37,21 @@ export function GET() {
     rows.push(`<tr>\n${featured.slice(i, i + 2).map(card).join('\n')}\n</tr>`);
   }
   const work = projects.filter(p => p.collection === 'professional').length;
+  // GFM splits a multi-line picture into disconnected HTML blocks.
+  const banner = [
+    `<a href="${base}/"><picture>`,
+    `<source media="(max-width: 620px)" srcset="${image('/profile-mobile.webp')}">`,
+    `<img src="${image('/profile.webp')}" width="100%" alt="${name} — Melbourne, Australia. Open my project library.">`,
+    '</picture></a>',
+  ].join('');
   return new Response(`<!-- Generated from dmoliveira.github.io/projects.yml -->
-# ${name}
+${banner}
 
-**Senior Engineering Manager / Principal AI** · Melbourne, Australia
+**Senior Engineering Manager / Principal AI** · Search, recommendations and AI agents
 
-I build AI agents, search and recommendation systems. My work spans production ML at REA Group and SEEK, open-source tools and applied research.
+At REA Group, I led engineering for a real estate AI assistant. At SEEK, I built personalised job search and co-authored research on recommendation systems.
 
-**[Project library ↗](${base}/)** &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [LinkedIn](${linkedin})
+**[Explore all ${projects.length} projects →](${base}/?collection=all)** &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [Research & talks](${cv}#recognition) &nbsp; · &nbsp; [LinkedIn](${linkedin})
 
 ## Selected work
 
@@ -44,7 +59,7 @@ I build AI agents, search and recommendation systems. My work spans production M
 ${rows.join('\n')}
 </table>
 
-**[Search all ${projects.length} projects →](${base}/?collection=all)** &nbsp; · &nbsp; [Computer vision](${base}/?category=computer-vision) &nbsp; · &nbsp; [Research & guides](${base}/?category=research)
+**[Professional work](${base}/)** &nbsp; · &nbsp; [Computer vision](${base}/?category=computer-vision) &nbsp; · &nbsp; [Research & guides](${base}/?category=research) &nbsp; · &nbsp; [Experiments](${base}/?collection=experiments)
 
 <details>
 <summary><strong>Professional work (${work})</strong></summary>
