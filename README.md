@@ -2,7 +2,9 @@
 
 [Professional work](https://dmoliveira.github.io/) · [3D library](https://dmoliveira.github.io/?view=3d) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
 
-One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser. Press `/` to search. Choose **Preview** for a screenshot and use the arrow keys to browse. **Details** and the copy-link button share the project's permanent page.
+One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser.
+
+Press `/` to search and `Enter` to preview the first result. **Surprise me** picks a project from the current selection. Use the arrow keys to browse previews, or choose **Details** to open a project's permanent page.
 
 ## Update a project
 
@@ -28,6 +30,7 @@ example-repo:
 | Experiments | `games`, `learning`, `personal`, `other` |
 
 - Use `path: guide/#demo` for a specific destination inside a Pages site, or `hidden: true` to exclude it.
+- Use `previewPath: '?view=compare'` to capture a different view for the screenshot. Previews load only first-party resources.
 - For an illustration, add `public/covers/<repo>.webp` or set `cover` to a different filename without the extension. Use a 2:1 crop at 960 × 480. Screenshots appear in the preview dialog and provide fallback covers for new sites.
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.
 - The profile introduction and table layout live in [src/pages/profile.md.ts](src/pages/profile.md.ts). The profile README is generated; edit the source here.
@@ -76,3 +79,5 @@ npm test
 ```
 
 For an installed Chrome browser, use `CHROME_CHANNEL=chrome` with `npm run sync` and `npm test`. The sync command updates `src/sites.json` and `public/previews/` locally. CI publishes refreshed data in its build artifact.
+
+To recapture a preview after a deployment finishes or its `previewPath` changes, run `npm run sync -- <repository-name>`. You can pass multiple repository names.

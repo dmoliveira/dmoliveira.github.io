@@ -1,134 +1,134 @@
 {
   "adk-travel-agent": {
-    "pushed": "2026-07-18T10:43:32Z",
+    "pushed": "2026-12-13T05:40:25Z",
     "live": true
   },
   "agents.md": {
-    "pushed": "2026-12-13T02:14:12Z",
+    "pushed": "2026-12-13T05:35:25Z",
     "live": true
   },
   "ai-engineer-arena": {
-    "pushed": "2026-03-07T00:16:13Z",
+    "pushed": "2026-12-13T05:35:27Z",
     "live": true
   },
   "ai-events-australia": {
-    "pushed": "2026-12-12T21:52:45Z",
+    "pushed": "2026-12-13T05:26:21Z",
     "live": true
   },
   "ai-poems": {
-    "pushed": "2026-12-07T21:52:20Z",
+    "pushed": "2026-12-13T05:55:29Z",
     "live": true
   },
   "ai-research-briefs": {
-    "pushed": "2026-11-01T11:17:00Z",
+    "pushed": "2026-12-13T05:35:24Z",
     "live": true
   },
   "ai-word-puzzle": {
-    "pushed": "2026-07-30T06:38:30Z",
+    "pushed": "2026-12-13T04:18:38Z",
     "live": true
   },
   "ailoop": {
-    "pushed": "2026-08-13T11:56:34Z",
+    "pushed": "2026-12-13T05:35:24Z",
     "live": true
   },
   "best-nintendo-pc-games": {
-    "pushed": "2026-12-12T09:36:38Z",
+    "pushed": "2026-12-13T05:48:56Z",
     "live": true
   },
   "codex-image-cli": {
-    "pushed": "2026-12-12T21:19:47Z",
+    "pushed": "2026-12-13T05:41:49Z",
     "live": true
   },
   "coding-agent-observability": {
-    "pushed": "2026-12-13T02:18:15Z",
+    "pushed": "2026-12-13T05:50:58Z",
     "live": true
   },
   "computing-awards-atlas": {
-    "pushed": "2026-05-13T04:37:56Z",
+    "pushed": "2026-12-13T04:04:57Z",
     "live": true
   },
   "everyday-strong": {
-    "pushed": "2026-11-15T10:50:21Z",
+    "pushed": "2026-12-13T05:48:24Z",
     "live": true
   },
   "homebrew-tap": {
-    "pushed": "2026-04-06T11:31:32Z",
+    "pushed": "2026-12-13T05:36:04Z",
     "live": true
   },
   "language-chinese": {
-    "pushed": "2026-12-12T22:06:31Z",
+    "pushed": "2026-12-13T05:26:21Z",
     "live": true
   },
   "learn-spanish-immersion": {
-    "pushed": "2026-11-03T04:26:49Z",
+    "pushed": "2026-12-13T04:04:57Z",
     "live": true
   },
   "llm-server": {
-    "pushed": "2026-12-12T07:27:12Z",
-    "live": false
+    "pushed": "2026-12-13T05:43:47Z",
+    "live": true
   },
   "master-philosophers": {
-    "pushed": "2026-12-13T01:44:08Z",
+    "pushed": "2026-12-13T05:35:24Z",
     "live": true
   },
   "mental-math-sprint": {
-    "pushed": "2026-07-30T06:15:15Z",
+    "pushed": "2026-12-13T04:06:44Z",
     "live": true
   },
   "microgpt": {
-    "pushed": "2026-03-11T00:44:37Z",
+    "pushed": "2026-12-13T05:40:25Z",
     "live": true
   },
   "my-cv-public": {
-    "pushed": "2026-12-13T03:38:23Z",
+    "pushed": "2026-12-13T06:00:06Z",
     "live": true
   },
   "my_http_shortcuts": {
-    "pushed": "2026-03-02T05:03:50Z",
+    "pushed": "2026-12-13T05:35:27Z",
     "live": true
   },
   "my_opencode": {
-    "pushed": "2026-12-13T02:42:52Z",
+    "pushed": "2026-12-13T05:42:42Z",
     "live": true
   },
   "play-sudoku-online": {
-    "pushed": "2026-12-12T22:02:36Z",
+    "pushed": "2026-12-13T05:28:04Z",
     "live": true
   },
   "sixfold-arcade": {
-    "pushed": "2026-12-13T03:40:09Z",
+    "pushed": "2026-12-13T05:50:35Z",
     "live": true
   },
   "sk": {
-    "pushed": "2026-03-02T04:55:41Z",
+    "pushed": "2026-12-13T05:35:27Z",
     "live": true
   },
   "soroban-dojo": {
-    "pushed": "2026-12-12T21:59:51Z",
+    "pushed": "2026-12-13T05:26:21Z",
     "live": true
   },
   "top-ai-courses": {
-    "pushed": "2026-12-13T01:08:54Z",
+    "pushed": "2026-12-13T05:26:23Z",
     "live": true
   },
   "top-ai-engineering-companies": {
-    "pushed": "2026-12-13T01:21:14Z",
+    "pushed": "2026-12-13T05:26:23Z",
     "live": true
   },
   "top-research-venues": {
-    "pushed": "2026-04-18T08:57:28Z",
+    "pushed": "2026-12-13T05:35:27Z",
     "live": true
   },
   "top-uni": {
-    "pushed": "2026-12-13T01:25:36Z",
+    "pushed": "2026-12-13T05:26:21Z",
     "live": true
   },
   "utils-scripts": {
-    "pushed": "2026-12-03T04:17:15Z",
+    "pushed": "2026-12-13T06:05:04Z",
     "live": true
   },
   "word-search-quest": {
-    "pushed": "2026-12-12T22:04:42Z",
+    "pushed": "2026-12-13T05:53:00Z",
     "live": true
   }
 }

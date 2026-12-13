@@ -175,6 +175,8 @@ microgpt:
 
 top-ai-engineering-companies:
   title: AI & Engineering Companies
+  # The comparison table works without the third-party chart library.
+  previewPath: '?view=compare'
   artwork: City towers reflect a golden sunset.
   category: research
   description: Explore engineering companies through maps, filters and study resources.

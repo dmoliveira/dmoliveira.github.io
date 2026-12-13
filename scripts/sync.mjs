@@ -8,6 +8,7 @@ const origin = `https://${owner}.github.io`;
 const overrides = parse(readFileSync('projects.yml', 'utf8'));
 const snapshot = 'src/sites.json';
 const previous = existsSync(snapshot) ? JSON.parse(readFileSync(snapshot, 'utf8')) : {};
+const refresh = new Set(process.argv.slice(2));
 const sites = {};
 const queue = [];
 mkdirSync('public/previews', { recursive: true });
@@ -43,18 +44,25 @@ if (!queue.length) throw Error('No public Pages repositories found; refusing to 
 async function capture(browser, url, output) {
   const page = await browser.newPage({
     viewport: { width: 1152, height: 690 }, reducedMotion: 'reduce', serviceWorkers: 'block',
+    locale: 'en-AU', timezoneId: 'Australia/Melbourne',
   });
   try {
     // Keep the preview independent of analytics, embeds and third-party content.
     await page.route('**/*', route =>
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
-    await page.goto(url, { waitUntil: 'load', timeout: 20000 });
-    await page.evaluate(() => document.fonts.ready);
+    const response = await page.goto(url, { waitUntil: 'load', timeout: 20000 });
+    if (!response?.ok()) throw Error(`Navigation returned ${response?.status()}`);
     if (url.includes('#')) {
       const target = page.locator(new URL(url).hash);
       await target.scrollIntoViewIfNeeded({ timeout: 3000 });
       await target.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     }
+    // Stylesheets and client-rendered guides can request their artwork after load.
+    // Keep capturing sites with long-lived requests, but give the first view time to settle.
+    await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(error => {
+      if (error.name !== 'TimeoutError') throw error;
+    });
+    await page.evaluate(() => document.fonts.ready);
     const png = await page.screenshot({ animations: 'disabled', timeout: 10000 });
     await sharp(png).resize(800).webp({ quality: 86 }).toFile(output);
   } finally {
@@ -81,10 +89,11 @@ async function inspect({ name, pushed_at, description, language, topics }) {
     site.live = previous[name]?.live ?? false;
   }
   sites[name] = site;
-  if (!site.live || (previous[name]?.pushed === pushed_at && existsSync(file))) return;
+  if (!site.live || (!refresh.has(name) && previous[name]?.pushed === pushed_at && existsSync(file))) return;
   browser ??= chromium.launch({ channel: process.env.CHROME_CHANNEL });
   try {
-    await capture(await browser, url, file);
+    const preview = config.previewPath ? `${origin}/${name}/${config.previewPath}` : url;
+    await capture(await browser, preview, file);
   } catch (error) {
     console.warn(`${name}: screenshot unavailable: ${error.message}`);
   }

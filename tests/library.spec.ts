@@ -40,6 +40,30 @@ test('global search, exact tags, sorting and saved projects work on mobile', asy
   await expect(page.getByText('No saved projects yet')).toBeVisible();
 });
 
+test('keyboard search and Surprise me stay within the current selection', async ({page}) => {
+  await page.goto('/?category=games&sort=name');
+  const titles = await page.getByRole('article').locator('h2').allInnerTexts();
+  expect(titles.length).toBeGreaterThan(1);
+  const search = page.getByRole('searchbox');
+  const tour = page.getByRole('button', { name: 'Surprise me' });
+  const preview = page.locator('#preview');
+  await search.press('Enter');
+  await expect(preview).toHaveAccessibleName(titles[0]);
+  await page.keyboard.press('Escape');
+  await tour.click();
+  const picked = await page.locator('#preview-title').innerText();
+  expect(titles).toContain(picked);
+  await page.keyboard.press('Escape');
+  await tour.click();
+  await expect(preview).not.toHaveAccessibleName(picked);
+  expect(titles).toContain(await page.locator('#preview-title').innerText());
+  await page.keyboard.press('Escape');
+  await search.fill('no-matching-project-947');
+  await expect(tour).toBeDisabled();
+  await search.press('Enter');
+  await expect(preview).toBeHidden();
+});
+
 test('every card and image resolves to the same destination as the profile', async ({page, request}) => {
   const profile = readFileSync('dist/profile.md','utf8');
   await page.goto('/?collection=all');
