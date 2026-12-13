@@ -1,0 +1,57 @@
+---
+import { ArrowUpRight, Expand } from '@lucide/astro';
+import { categories, cv, name, type Card } from '../catalog';
+
+interface Props { project: Card }
+const { project: p } = Astro.props;
+const topic = categories[p.category].title;
+const isCase = p.repo === 'my-cv-public';
+const source = isCase ? cv : p.source;
+const updated = new Date(p.pushed).toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{/* Inert until the reader opens this volume. In particular, screenshots stay off the network. */}
+<template class="book-pages">
+  <div class="spread" data-page="overview">
+    <div class="leaf plate" style={`--focus:${p.focus}%`}>
+      {p.image && <img src={p.image} alt={p.alt} width="960" height="480"/>}
+      <div class="plate-credit">
+        <span>Project library</span>
+        <span>{name}</span>
+      </div>
+    </div>
+    <div class="leaf manuscript">
+      <div class="running-head">{topic}</div>
+      <div class="passage">
+        <h3>{p.title}</h3>
+        <div class="flourish" aria-hidden="true"></div>
+        <p>{p.summary}</p>
+        <div class="book-tags">{p.tags.map(tag => <span>{tag}</span>)}</div>
+      </div>
+      <div class="imprint">
+        <a href={source} target="_blank" rel="noopener">{isCase ? 'Full CV' : 'Source code'}<ArrowUpRight size={14} aria-hidden="true"/></a>
+        <span>01</span>
+      </div>
+    </div>
+  </div>
+  {p.question && p.answer && <div class="spread" data-page="notes">
+    <div class="leaf specimen">
+      <div class="running-head">{topic}</div>
+      <figure>
+        {(p.preview || p.image) && <button class="enlarge" type="button" aria-label="Enlarge project preview" aria-haspopup="dialog">
+          <img src={p.preview ?? p.image!} alt={p.preview ? `Screenshot of ${p.title}` : p.alt} width="800" height="479"/>
+          <span><Expand size={15} aria-hidden="true"/></span>
+        </button>}
+        <figcaption>{p.title}</figcaption>
+      </figure>
+      <div class="imprint"><span>Updated {updated}</span><span>02</span></div>
+    </div>
+    <div class="leaf manuscript field-notes">
+      <div class="running-head">Field notes</div>
+      <div class="passage">
+        <h3>{p.question}</h3>
+        <p>{p.answer}</p>
+      </div>
+      <div class="imprint"><span>{p.title}</span><span>03</span></div>
+    </div>
+  </div>}
+</template>

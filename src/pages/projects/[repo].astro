@@ -1,5 +1,5 @@
 ---
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronRight, CodeXml } from '@lucide/astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, ChevronRight, CodeXml } from '@lucide/astro';
 import { categories, cv, name, projects, type Card } from '../../catalog';
 import Head from '../../components/Head.astro';
 import Masthead from '../../components/Masthead.astro';
@@ -41,7 +41,10 @@ const related = projects.filter(item => item.repo !== p.repo && item.collection 
             </a>}
           </div>
         </div>
-        {p.image && <img class="print" src={p.image} alt={p.alt} width="960" height="480" fetchpriority="high" />}
+        {p.image && <a class="edition" href={`/?view=3d&book=${p.repo}&page=overview`} aria-label={`Read ${p.title} in 3D`}>
+          <img class="print" src={p.image} alt={p.alt} width="960" height="480" fetchpriority="high" />
+          <span><BookOpen size={16} aria-hidden="true"/>Read in 3D</span>
+        </a>}
       </div>
     </header>
     <main class="wrap" id="overview">
@@ -96,10 +99,17 @@ const related = projects.filter(item => item.repo !== p.repo && item.collection 
   .links-out a { font-size: 14px; font-weight: 580; gap: 7px; min-height: 44px; }
   .links-out .visit { color: #092435; border-radius: 9px; background: #fffaf0; padding: 0 17px; }
   .visit:hover { background: #ffdbab; }
-  .print {
-    width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: 16px;
+  .edition {
+    position: relative; display: block; border-radius: 16px;
     box-shadow: 0 0 0 1px #ffffff40, 0 20px 48px #020f1d77; transform: perspective(1400px) rotateY(-6deg) rotateZ(1deg);
   }
+  .print { display: block; width: 100%; height: auto; aspect-ratio: 2; object-fit: cover; border-radius: inherit; }
+  .edition span {
+    position: absolute; bottom: 14px; left: 14px; background: #051b2bea; border: 1px solid #ffffff66;
+    border-radius: 30px; color: white; display: flex; align-items: center; gap: 8px; padding: 9px 16px;
+    font-weight: 550; font-size: 13px;
+  }
+  .edition:hover span { color: #ffda9e; border-color: currentColor; }
   .overview h2 { font: 520 clamp(32px, 3vw, 43px)/1.08 Newsreader, Georgia, serif; letter-spacing: -.035em; text-wrap: balance; }
   .overview p { color: var(--text); line-height: 1.75; margin: 18px 0; }
   .credit { margin-top: 15px; color: var(--muted); font-size: 13px; line-height: 1.75; }
@@ -121,7 +131,7 @@ const related = projects.filter(item => item.repo !== p.repo && item.collection 
   .related img { width: 30%; height: 70px; border-radius: 7px; object-fit: cover; }
   .related small { color: var(--muted); display: block; font-weight: 470; margin-top: 3px; }
   @media (prefers-reduced-motion:no-preference) {
-    :global([data-motion=on]) .print { animation: settle .8s ease-out; }
+    :global([data-motion=on]) .edition { animation: settle .8s ease-out; }
     @keyframes settle { from { transform: perspective(1400px) translateY(12px) rotateY(-14deg); } }
   }
   @media (max-width: 920px) {
@@ -135,7 +145,7 @@ const related = projects.filter(item => item.repo !== p.repo && item.collection 
     .links-out { gap: 18px; margin-top: 22px; }
     .links-out a { font-size: 13px; }
     .links-out .visit { padding-inline: 13px; }
-    .print { transform: none; }
+    .edition { transform: none; }
     .credit span { display: block; }
     .credit span::before { content: none; }
   }

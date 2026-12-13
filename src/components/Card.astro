@@ -1,6 +1,7 @@
 ---
-import { ArrowRight, ArrowUpRight, Bookmark, CodeXml, Eye, Gamepad2, SquareTerminal } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Bookmark, BookOpen, CodeXml, Eye, Gamepad2, SquareTerminal } from '@lucide/astro';
 import { categories, cv, type Card } from '../catalog';
+import BookPages from './BookPages.astro';
 
 interface Props { project: Card; position: number }
 const { project: p, position } = Astro.props;
@@ -9,7 +10,7 @@ const isCase = p.repo === 'my-cv-public';
 const Fallback = p.category === 'games' ? Gamepad2 : SquareTerminal;
 ---
 <article data-id={p.repo} data-category={p.category} data-collection={p.collection}
-         data-updated={p.pushed} data-title={p.title}
+         data-updated={p.pushed} data-title={p.title} data-focus={p.focus}
          data-topic={category} data-preview={p.preview} data-live={p.live ? 'yes' : 'no'}
          data-search={[p.title, p.repo, p.description, p.summary, category, ...p.tags].join(' ')}>
   <div class:list={['art', { screenshot: p.image && !p.illustrated }]}>
@@ -27,6 +28,9 @@ const Fallback = p.category === 'games' ? Gamepad2 : SquareTerminal;
           {p.title}<ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </h2>
+      <button class="read-book interactive" type="button" aria-label={`Read ${p.title} in 3D`} title="Read in 3D" aria-haspopup="dialog">
+        <BookOpen size={16} aria-hidden="true"/><span>Read in 3D</span>
+      </button>
       <button type="button" class="save icon-button interactive" aria-label={`Save ${p.title}`} aria-pressed="false" title="Save project">
         <Bookmark size={18} aria-hidden="true" />
       </button>
@@ -49,4 +53,5 @@ const Fallback = p.category === 'games' ? Gamepad2 : SquareTerminal;
       </div>
     </div>
   </div>
+  <BookPages project={p} />
 </article>

@@ -1,11 +1,12 @@
 ---
-import { Box, ChevronLeft, ChevronRight, Maximize2, MoveHorizontal, Rotate3d } from '@lucide/astro';
+import { BookOpen, Box, ChevronLeft, ChevronRight, Maximize2, MoveHorizontal, Rotate3d } from '@lucide/astro';
 ---
 <section class="shelf interactive" aria-label="3D project shelf">
   <div class="book-stage" aria-hidden="true" title="Drag to rotate. Select a side book to bring it forward."></div>
   <div class="book-controls">
     <button type="button" id="book-previous" aria-label="Previous book" class="circle"><ChevronLeft size={18} /></button>
     <button type="button" id="expand-books" aria-haspopup="dialog"><Box size={17} />Explore in 3D<Maximize2 size={14}/></button>
+    <button type="button" id="read-book"><BookOpen size={17}/>Open book</button>
     <button type="button" id="flip-book"><Rotate3d size={17}/>Flip book</button>
     <button type="button" id="book-next" aria-label="Next book" class="circle"><ChevronRight size={18} /></button>
     <span class="turn-hint"><MoveHorizontal size={16} aria-hidden="true"/>Drag to rotate</span>

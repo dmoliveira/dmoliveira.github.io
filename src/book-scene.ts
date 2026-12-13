@@ -1,6 +1,6 @@
 import {
   CanvasTexture, Color, DirectionalLight, Group, HemisphereLight, Mesh,
-  MeshPhongMaterial, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, SRGBColorSpace, Vector2, WebGLRenderer,
+  MeshPhongMaterial, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, SRGBColorSpace, Texture, Vector2, WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import type { Jacket, Pose } from './jacket';
@@ -53,6 +53,11 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
 
   function bind(jacket: Jacket) {
     const group = new Group();
+    const body = new Group();
+    const lid = new Group();
+    // A real hinge at the spine lets the front board swing clear of the text block.
+    lid.position.set(-1.2, 0, .197);
+    group.add(body, lid);
     const cloth = new MeshPhongMaterial({ color: jacket.color, specular: 0x666666, shininess: 34 });
     const maps = [jacket.front, jacket.back, jacket.spine].map(texture);
     const prints = maps.map(map => new MeshPhongMaterial({
@@ -62,25 +67,46 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
     block.position.x = .015;
     const hinge = new Mesh(binding, cloth);
     hinge.position.x = -1.13;
-    group.add(block, hinge);
-    for (const side of [1, -1]) {
-      const cover = new Mesh(board, cloth);
-      cover.position.z = side * .197;
-      const print = new Mesh(face, prints[side > 0 ? 0 : 1]);
-      print.rotation.y = side > 0 ? 0 : Math.PI;
-      print.position.z = side * .23;
-      group.add(cover, print);
-    }
+    const rear = new Mesh(board, cloth);
+    rear.position.z = -.197;
+    const back = new Mesh(face, prints[1]);
+    back.rotation.y = Math.PI;
+    back.position.z = -.23;
+    const cover = new Mesh(board, cloth);
+    cover.position.x = 1.2;
+    const print = new Mesh(face, prints[0]);
+    print.position.set(1.2, 0, .033);
+    const inside = new MeshPhongMaterial({ color: 0xfff5df });
+    const endpaper = new Mesh(face, inside);
+    endpaper.rotation.y = Math.PI;
+    endpaper.position.set(1.2, 0, -.033);
+    lid.add(cover, print, endpaper);
     const label = new Mesh(spine, prints[2]);
     label.rotation.y = -Math.PI / 2;
     label.position.x = -1.221;
-    group.add(label);
+    body.add(block, hinge, rear, back, label);
     scene.add(group);
     return {
       group, prints, maps, revision: jacket.revision,
+      open(angle?: number) {
+        body.visible = angle === undefined;
+        lid.rotation.y = -(angle ?? 0);
+        endpaper.visible = angle !== undefined;
+        if (angle === undefined || inside.map || !jacket.image.naturalWidth) return;
+        const illustration = new Texture(jacket.image);
+        illustration.colorSpace = SRGBColorSpace;
+        const crop = .75 * jacket.image.naturalHeight / jacket.image.naturalWidth;
+        illustration.repeat.x = crop;
+        illustration.offset.x = (1 - crop) * jacket.focus;
+        illustration.needsUpdate = true;
+        inside.map = illustration;
+        inside.needsUpdate = true;
+      },
       dispose() {
         scene.remove(group);
         cloth.dispose();
+        inside.map?.dispose();
+        inside.dispose();
         prints.forEach(material => material.dispose());
         maps.forEach(map => map.dispose());
       },
@@ -93,19 +119,23 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
     const hit = ray.intersectObjects(scene.children)[0];
     if (hit) {
       for (const [jacket, model] of models) {
-        if (hit.object.parent === model.group) return jacket;
+        if (hit.object.parent?.parent === model.group) return jacket;
       }
     }
   }
   let w = 0, h = 0;
-  function draw(poses: Pose[], width: number, height: number, viewHeight: number) {
+  function draw(poses: Pose[], width: number, height: number, viewHeight: number, distance: number) {
     if (w !== width || h !== height) {
       w = width;
       h = height;
       renderer.setPixelRatio(Math.min(2, Math.max(devicePixelRatio, 1.5)));
       renderer.setSize(w, h, false);
+    }
+    const fov = 2 * Math.atan(viewHeight / (distance * 2)) * 180 / Math.PI;
+    if (camera.aspect !== w / h || camera.fov !== fov) {
+      camera.position.z = distance;
       camera.aspect = w / h;
-      camera.fov = 2 * Math.atan(viewHeight / 16) * 180 / Math.PI;
+      camera.fov = fov;
       camera.updateProjectionMatrix();
     }
     for (const [jacket, model] of models) {
@@ -126,7 +156,8 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
       }
       model.group.position.set(x, y, z);
       model.group.rotation.set(pitch, yaw, roll, 'ZXY');
-      model.group.scale.setScalar(scale);
+      model.group.scale.set(scale, pose.scaleY ?? scale, scale);
+      model.open(pose.lid);
       model.prints[0].color.setScalar(1 + z * .14);
     }
     renderer.render(scene, camera);

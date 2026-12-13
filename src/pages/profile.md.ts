@@ -19,7 +19,7 @@ function card(p: Card) {
   const tags = p.tags.map(tag => `<a href="${base}/?collection=all&amp;tag=${encodeURIComponent(tag)}"><code>${escape(tag)}</code></a>`).join(' ');
   return `<td width="50%" valign="top">
 <a href="${p.url}">${cover}<strong>${escape(p.title)} ↗</strong></a><br>
-${escape(p.description)}<br><br>${tags} · <a href="${base}${p.detail}">Details</a>
+${escape(p.description)}<br><br>${tags}<br><a href="${base}/?view=3d&amp;book=${p.repo}&amp;page=overview">Read in 3D</a> · <a href="${base}${p.detail}">Details</a>
 </td>`;
 }
 

@@ -141,7 +141,7 @@ function fromURL() {
   if (!sort.value) sort.value = 'featured';
   globalSearch = false;
   render();
-  if (in3D) shelf.show(book?.id);
+  if (in3D) shelf.show(book?.id, params.get('page'));
   else if (reader.open) reader.close();
   if (project && !project.el.hidden) showPreview(project, false);
   else if (dialog.open) dialog.close();
@@ -294,6 +294,7 @@ dialog.onclose = () => {
   if (removed) get('[data-scope="saved"]').focus();
 };
 for (const card of cards) {
+  card.el.querySelector<HTMLButtonElement>('.read-book')!.onclick = () => shelf.show(card.id, 'overview');
   card.save.onclick = () => {
     toggleSave(card);
     if (card.el.hidden) get('[data-scope="saved"]').focus();

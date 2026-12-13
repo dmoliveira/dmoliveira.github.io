@@ -1,6 +1,7 @@
 # The order here is the default gallery order. "featured" selects the profile cards.
 # New public Pages sites are discovered automatically and start in Experiments.
 coding-agent-observability:
+  focus: 75
   title: AI Observatory
   headline: AI Observatory – Local OpenCode tracing
   artwork: A telescope at a mountain observatory traces a constellation.
@@ -14,6 +15,7 @@ coding-agent-observability:
   featured: true
 
 my-cv-public:
+  focus: 63
   title: Real-time computer vision
   headline: Real-time computer vision for property listings
   artwork: A detection box highlights solar panels on a house surrounded by gum trees.
@@ -41,6 +43,7 @@ top-research-venues:
   featured: true
 
 ailoop:
+  focus: 68
   title: ailoop
   headline: ailoop – Repeatable AI tasks in the terminal
   artwork: A train crosses a figure-eight viaduct in the mountains.
@@ -54,6 +57,7 @@ ailoop:
   featured: true
 
 agents.md:
+  focus: 68
   title: AGENTS.md Playbook
   headline: AGENTS.md Playbook for coding agents
   artwork: A notebook of geometric sketches and flowcharts beside a drawing compass.
@@ -88,6 +92,7 @@ llm-server:
   tags: [MLX, Inference]
 
 codex-image-cli:
+  focus: 18
   title: Codex Image CLI
   headline: Codex Image CLI – Images from the terminal
   artwork: A prism splits a beam of light into a sequence of landscapes.
@@ -120,6 +125,7 @@ my_opencode:
   tags: [OpenCode, Automation]
 
 adk-travel-agent:
+  focus: 61
   title: ADK Travel Agent
   headline: Travel date planner with Google ADK
   artwork: A passenger plane follows a route above a coastal town.
@@ -142,6 +148,7 @@ ai-engineer-arena:
   tags: [Engineering, Practice]
 
 ai-events-australia:
+  focus: 62
   title: AI Events Australia
   artwork: A conference speaker and audience overlooking Sydney Harbour.
   category: research
@@ -152,6 +159,7 @@ ai-events-australia:
   tags: [Meetups, Conferences]
 
 top-ai-courses:
+  focus: 62
   title: Top AI Courses
   headline: Compare free and paid AI courses
   artwork: A lecturer explains a neural network in a sunlit lecture theatre.
@@ -197,6 +205,7 @@ top-uni:
   tags: [Education, Research]
 
 my_http_shortcuts:
+  focus: 61
   title: My HTTP Shortcuts
   headline: My HTTP Shortcuts – Chrome extension
   artwork: An envelope travels across the Atlantic between two points on a globe.
@@ -219,6 +228,7 @@ utils-scripts:
   tags: [Terminal, Python]
 
 sk:
+  focus: 67
   title: sk
   headline: sk – macOS Keychain CLI in Rust
   artwork: A brass key and an open padlock in front of a vault.
@@ -274,6 +284,7 @@ mental-math-sprint:
   tags: [Math, Practice]
 
 play-sudoku-online:
+  focus: 42
   title: Sudoku Sakura
   headline: Sudoku Sakura – Daily Sudoku and Suguru
   artwork: A wooden puzzle board beneath cherry blossoms with Mount Fuji beyond.
@@ -307,6 +318,7 @@ soroban-dojo:
   tags: [Math, Abacus]
 
 learn-spanish-immersion:
+  focus: 8
   title: Spanish Immersion
   headline: Spanish immersion with podcasts and videos
   artwork: A guitar on a flower-lined terrace overlooking a hillside town.
@@ -318,6 +330,7 @@ learn-spanish-immersion:
   tags: [Languages, Listening]
 
 language-chinese:
+  focus: 5
   title: Learn Chinese
   headline: Learn Chinese – Lessons and flashcards
   artwork: A lantern beside a canal with an arched stone bridge.
@@ -329,6 +342,7 @@ language-chinese:
   tags: [Languages, Flashcards]
 
 master-philosophers:
+  focus: 37
   title: Master Philosophers
   headline: Master Philosophers – A reading guide
   artwork: A marble bust, a scroll and an armillary sphere beside the sea.

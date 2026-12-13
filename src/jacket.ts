@@ -13,6 +13,8 @@ export type Pose = {
   jacket: Jacket;
   x: number; y: number; z: number;
   pitch: number; yaw: number; roll: number; scale: number;
+  scaleY?: number;
+  lid?: number;
 };
 
 const cloth: Record<string, string> = {
@@ -46,7 +48,8 @@ export function createJacket(book: Book, invalidate: () => void) {
   const topic = book.el.dataset.topic!.toUpperCase();
   const image = new Image();
   const art = book.el.querySelector('img');
-  const jacket = { front: front.canvas, back: back.canvas, spine: spine.canvas, color, revision: 0 };
+  const focus = Number(book.el.dataset.focus) / 100;
+  const jacket = { front: front.canvas, back: back.canvas, spine: spine.canvas, color, image, focus, revision: 0 };
 
   function title(ctx: CanvasRenderingContext2D, top: number) {
     ctx.fillStyle = '#fffae9';
@@ -71,7 +74,6 @@ export function createJacket(book: Book, invalidate: () => void) {
     const source = image.naturalWidth ? image : art;
     if (source?.naturalWidth) {
       const w = 576 * source.naturalWidth / source.naturalHeight;
-      const focus = book.id === 'coding-agent-observability' ? .87 : .5;
       front.drawImage(source, (600 - w) * focus, 0, w, 576);
       const fade = front.createLinearGradient(0, 355, 0, 575);
       fade.addColorStop(0, `${color}00`);

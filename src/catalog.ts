@@ -22,7 +22,7 @@ type Category = keyof typeof categories;
 type Project = {
   title: string; category: Category; description: string; tags: string[];
   headline: string; summary: string; question: string; answer: string; artwork: string;
-  cover: string; path: string; hidden: boolean; featured: boolean;
+  cover: string; focus: number; path: string; hidden: boolean; featured: boolean;
 };
 type Site = { live: boolean; pushed: string; description?: string; tags?: string[] };
 const sites: Record<string, Site> = snapshot;
@@ -42,6 +42,8 @@ export const projects = [...ordered]
     const illustrated = existsSync(`public${cover}`);
     const preview = site.live && existsSync(`public${screenshot}`) ? screenshot : null;
     if (entry.cover && !illustrated) throw Error(`${repo}: missing cover ${cover}`);
+    const focus = entry.focus ?? 50;
+    if (!Number.isFinite(focus) || focus < 0 || focus > 100) throw Error(`${repo}: focus must be 0–100`);
     const { collection } = categories[category];
     if (entry.featured && collection !== 'professional') {
       throw Error(`${repo}: only professional work can be featured on the profile`);
@@ -51,7 +53,7 @@ export const projects = [...ordered]
     const title = entry.title ?? repo.replace(/[-_]/g, ' ');
     return {
       repo, category, collection, source, live: site.live, pushed: site.pushed,
-      image: illustrated ? cover : preview, preview, illustrated,
+      image: illustrated ? cover : preview, preview, illustrated, focus,
       detail: `/projects/${repo}/`,
       url: site.live ? `${base}/${repo}/${entry.path ?? ''}` : source,
       title, headline: entry.headline ?? title,

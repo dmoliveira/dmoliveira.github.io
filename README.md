@@ -32,6 +32,7 @@ example-repo:
 - Use `path: guide/#demo` for a specific destination inside a Pages site, or `hidden: true` to exclude it.
 - Use `previewPath: '?view=compare'` to capture a different view for the screenshot. Previews load only first-party resources.
 - For an illustration, add `public/covers/<repo>.webp` or set `cover` to a different filename without the extension. Use a 2:1 crop at 960 × 480. Screenshots appear in the preview dialog and provide fallback covers for new sites.
+- Set `focus` to reposition the illustration on the narrower book cover and inside plate (0 = left, 50 = centre, 100 = right).
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.
 - The profile introduction and table layout live in [src/pages/profile.md.ts](src/pages/profile.md.ts). The profile README is generated; edit the source here.
 
@@ -43,7 +44,11 @@ Each project has a static `/projects/<repo>/` page. Add `summary`, `question` an
 
 Drag a book to rotate it or select a side book to bring it forward. **Explore in 3D** opens the large reader. Use the arrows to browse the current search results, flip the cover to read the back, or open a preview. Dragging or flipping stops the automatic rotation; use the play button to resume. Share the address bar URL to reopen that selection (`?view=3d&book=<repo>`).
 
+Select **Open book** or the centre cover to read the illustrated overview. Turn the page for **Field notes**, including the project's question, answer and screenshot. Use the arrows, folded page corner or a horizontal swipe. Continue to the next project in the selection, or jump via **Contents**. The ribbon toggles the same saved state as the gallery. **Copy book link** shares the current page independently of local filters and bookmarks, for example [computer vision field notes](https://dmoliveira.github.io/?view=3d&book=my-cv-public&page=notes).
+
 `src/shelf.ts` manages the camera poses, selection and input. `src/book-scene.ts` uses Three.js WebGLRenderer, rounded meshes, directional lights and raycasting. `src/jacket.ts` prints the catalog artwork, title, category and description onto textures shared with the CSS 3D fallback. Only the books in view keep their GPU textures. The motion preference applies to both the shelf and the Melbourne scene.
+
+`src/components/BookPages.astro` produces an inert template per project. `src/folio.ts` mounts a spread on demand and animates its two-sided leaf. Text remains selectable, and screenshots load only when requested. Once the hinged cover opens, the WebGL animation stops until the reader returns to the shelf.
 
 ## Artwork
 
