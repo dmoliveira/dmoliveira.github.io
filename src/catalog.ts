@@ -1,0 +1,58 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { parse } from 'yaml';
+import snapshot from './sites.json';
+
+export const base = 'https://dmoliveira.github.io';
+export const github = 'https://github.com/dmoliveira';
+export const linkedin = 'https://www.linkedin.com/in/dmztheone/';
+export const cv = `${base}/my-cv-public/cv/human/`;
+export const name = 'Diego Marinho de Oliveira';
+
+export const categories = {
+  agents: { title: 'AI & agents', collection: 'professional' },
+  'computer-vision': { title: 'Computer vision', collection: 'professional' },
+  tools: { title: 'Developer tools', collection: 'professional' },
+  research: { title: 'Research & guides', collection: 'professional' },
+  games: { title: 'Games', collection: 'experiments' },
+  learning: { title: 'Learning', collection: 'experiments' },
+  personal: { title: 'Personal', collection: 'experiments' },
+  other: { title: 'Other', collection: 'experiments' },
+} as const;
+type Category = keyof typeof categories;
+type Project = {
+  title: string; category: Category; description: string; tags: string[];
+  cover: string; path: string; hidden: boolean; featured: boolean;
+};
+type Site = { live: boolean; pushed: string; description?: string; tags?: string[] };
+const sites: Record<string, Site> = snapshot;
+const config: Record<string, Partial<Project>> = parse(readFileSync('projects.yml', 'utf8'));
+const ordered = new Set([...Object.keys(config), ...Object.keys(sites)]);
+
+export const projects = [...ordered]
+  .filter(repo => Object.hasOwn(sites, repo) && !config[repo]?.hidden)
+  .map(repo => {
+    const site = sites[repo];
+    const entry = config[repo] ?? {};
+    const category = entry.category ?? 'other';
+    if (!Object.hasOwn(categories, category)) throw Error(`${repo}: unknown category ${category}`);
+    const source = `${github}/${repo}`;
+    const cover = entry.cover ? `/covers/${entry.cover}.webp` : `/previews/${repo}.webp`;
+    const image = existsSync(`public${cover}`) ? cover : null;
+    if (entry.cover && !image) throw Error(`${repo}: missing cover ${cover}`);
+    const { collection } = categories[category];
+    if (entry.featured && collection !== 'professional') {
+      throw Error(`${repo}: only professional work can be featured on the profile`);
+    }
+    return {
+      repo, category, collection, image, source, live: site.live, pushed: site.pushed,
+      url: site.live ? `${base}/${repo}/${entry.path ?? ''}` : source,
+      title: entry.title ?? repo.replace(/[-_]/g, ' '),
+      description: entry.description ?? site.description ?? `Explore ${repo}.`,
+      tags: entry.tags ?? site.tags ?? [],
+      illustrated: Boolean(entry.cover),
+      featured: Boolean(entry.featured),
+    };
+  });
+
+export const groups = Object.entries(categories).filter(([key]) => projects.some(p => p.category === key));
+export type Card = typeof projects[number];

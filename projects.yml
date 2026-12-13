@@ -1,0 +1,211 @@
+# The order here is the default gallery order. "featured" selects the profile cards.
+# New public Pages sites are discovered automatically and start in Experiments.
+coding-agent-observability:
+  title: AI Observatory
+  category: agents
+  description: Trace coding agents locally and inspect tool calls, latency and token costs.
+  tags: [OpenTelemetry, Langfuse]
+  cover: observatory
+  featured: true
+
+my-cv-public:
+  title: Real-time computer vision
+  category: computer-vision
+  description: How a vision model identifies 45+ property features from photos and listing text.
+  tags: [Vision LLM, Case study]
+  path: cv/human/#listing-features
+  cover: vision
+  featured: true
+
+top-research-venues:
+  title: VenueAtlas
+  category: research
+  description: Find conferences and journals in computer science, AI and data science.
+  tags: [Research, Publications]
+  cover: atlas
+  featured: true
+
+ailoop:
+  title: ailoop
+  category: agents
+  description: Run repeatable AI workflows in the terminal with pause, resume and saved state.
+  tags: [Python, Automation]
+  cover: loop
+  featured: true
+
+agents.md:
+  title: AGENTS.md Playbook
+  category: agents
+  description: Reusable instructions and review workflows for AI coding agents.
+  tags: [Coding agents, Workflows]
+  cover: playbook
+
+computing-awards-atlas:
+  title: Computing Awards Atlas
+  category: research
+  description: Explore major computing awards, their recipients and landmark papers.
+  tags: [Computing, History]
+  cover: awards
+
+llm-server:
+  title: Local LLM Server
+  category: agents
+  description: Run and manage language models on Apple Silicon with MLX.
+  tags: [MLX, Inference]
+
+codex-image-cli:
+  title: Codex Image CLI
+  category: tools
+  description: Generate images from the command line with OpenAI’s image models.
+  tags: [Rust, Image generation]
+
+ai-research-briefs:
+  title: AI Research Briefs
+  category: research
+  description: Catch up on AI papers with short research digests.
+  tags: [Papers, AI]
+
+my_opencode:
+  title: OpenCode Toolkit
+  category: agents
+  description: My OpenCode setup for automating development, validation and code review.
+  tags: [OpenCode, Automation]
+
+adk-travel-agent:
+  title: ADK Travel Agent
+  category: agents
+  description: Learn Google ADK by exploring the design of a travel planning agent.
+  tags: [Google ADK, Python]
+
+ai-engineer-arena:
+  title: AI Engineer Arena
+  category: agents
+  description: Practice AI engineering with hands-on coding challenges.
+  tags: [Engineering, Practice]
+
+ai-events-australia:
+  title: AI Events Australia
+  category: research
+  description: Find upcoming AI, data and software engineering events across Australia.
+  tags: [Meetups, Conferences]
+
+top-ai-courses:
+  title: Top AI Courses
+  category: research
+  description: Compare free and paid AI courses, from the fundamentals to building applications.
+  tags: [Courses, AI]
+
+microgpt:
+  title: microgpt Guide
+  category: research
+  description: Work through Andrej Karpathy’s tiny GPT implementation step by step.
+  tags: [GPT, Python]
+
+top-ai-engineering-companies:
+  title: AI & Engineering Companies
+  category: research
+  description: Explore engineering companies through maps, filters and study resources.
+  tags: [Careers, AI]
+
+top-uni:
+  title: Top Universities
+  category: research
+  description: Compare universities for computer science, AI and data science.
+  tags: [Education, Research]
+
+my_http_shortcuts:
+  title: My HTTP Shortcuts
+  category: tools
+  description: Run custom HTTP requests from your browser in one click.
+  tags: [Browser extension, HTTP]
+
+utils-scripts:
+  title: Terminal Setup
+  category: tools
+  description: Set up a development environment with zsh, tmux, Neovim and Python.
+  tags: [Terminal, Python]
+
+sk:
+  title: sk
+  category: tools
+  description: Store and retrieve secrets in macOS Keychain from the terminal.
+  tags: [Rust, macOS]
+
+homebrew-tap:
+  title: Homebrew Tap
+  category: tools
+  description: Install and update my command-line tools with Homebrew.
+  tags: [macOS, CLI]
+
+# Experiments
+ai-poems:
+  title: Verso
+  category: learning
+  description: Discover poetry across languages, places and time.
+  tags: [Poetry, Languages]
+
+ai-word-puzzle:
+  title: Astra Lexa
+  category: games
+  description: Solve a daily crossword or build a custom word puzzle with hints.
+  tags: [Crosswords, Word games]
+
+mental-math-sprint:
+  title: Mental Math Sprint
+  category: learning
+  description: Build arithmetic fluency with short, timed practice rounds.
+  tags: [Math, Practice]
+
+play-sudoku-online:
+  title: Sudoku Sakura
+  category: games
+  description: Play Sudoku and Suguru with daily challenges and practice boards.
+  tags: [Puzzles, Daily]
+
+best-nintendo-pc-games:
+  title: GameAtlas
+  category: games
+  description: Discover Nintendo and PC games by genre, release year and review scores.
+  tags: [Nintendo, PC]
+
+soroban-dojo:
+  title: Soroban Dojo
+  category: learning
+  description: Learn to use an abacus with lessons, worksheets and mental math drills.
+  tags: [Math, Abacus]
+
+learn-spanish-immersion:
+  title: Spanish Immersion
+  category: learning
+  description: Learn Spanish through podcasts, videos, news and travel.
+  tags: [Languages, Listening]
+
+language-chinese:
+  title: Learn Chinese
+  category: learning
+  description: Study Chinese through short lessons, flashcards and guided study paths.
+  tags: [Languages, Flashcards]
+
+master-philosophers:
+  title: Master Philosophers
+  category: learning
+  description: Explore philosophy, logic and the ideas of great thinkers.
+  tags: [Philosophy, Logic]
+
+word-search-quest:
+  title: Word Search Quest
+  category: games
+  description: Find hidden words on daily boards or share your own puzzle.
+  tags: [Word games, Daily]
+
+sixfold-arcade:
+  title: Sixfold Arcade
+  category: games
+  description: Six offline browser games, from puzzles to racing and exploration.
+  tags: [Arcade, Offline]
+
+everyday-strong:
+  title: Everyday Strong
+  category: personal
+  description: Follow a 52-week home workout plan and track progress privately.
+  tags: [Fitness, Tracker]

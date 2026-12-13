@@ -1,0 +1,100 @@
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chromium } from '@playwright/test';
+import sharp from 'sharp';
+import { parse } from 'yaml';
+
+const owner = 'dmoliveira';
+const origin = `https://${owner}.github.io`;
+const overrides = parse(readFileSync('projects.yml', 'utf8'));
+const snapshot = 'src/sites.json';
+const previous = existsSync(snapshot) ? JSON.parse(readFileSync(snapshot, 'utf8')) : {};
+const sites = {};
+const queue = [];
+mkdirSync('public/previews', { recursive: true });
+mkdirSync('src', { recursive: true });
+
+async function get(url, headers = {}) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, { headers, signal: AbortSignal.timeout(15000) });
+      if (response.status >= 500) throw Error(`${response.status}: ${url}`);
+      return response;
+    } catch (error) {
+      if (attempt) throw error;
+    }
+  }
+}
+
+// Read the public owner feed, not the signed-in user's private repositories.
+const headers = process.env.GH_TOKEN ? { Authorization: `Bearer ${process.env.GH_TOKEN}` } : {};
+for (let page = 1; ; page++) {
+  const response = await get(`https://api.github.com/users/${owner}/repos?type=owner&sort=full_name&per_page=100&page=${page}`, headers);
+  if (!response.ok) throw Error(`GitHub returned ${response.status}`);
+  const repos = await response.json();
+  for (const repo of repos) {
+    if (!repo.has_pages || repo.private || repo.fork || repo.owner.login !== owner) continue;
+    if ([owner, `${owner}.github.io`].includes(repo.name) || overrides[repo.name]?.hidden) continue;
+    queue.push(repo);
+  }
+  if (repos.length < 100) break;
+}
+if (!queue.length) throw Error('No public Pages repositories found; refusing to publish an empty library.');
+
+async function capture(browser, url, output) {
+  const page = await browser.newPage({
+    viewport: { width: 1152, height: 690 }, reducedMotion: 'reduce', serviceWorkers: 'block',
+  });
+  try {
+    // Keep the preview independent of analytics, embeds and third-party content.
+    await page.route('**/*', route =>
+      new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+    await page.goto(url, { waitUntil: 'load', timeout: 20000 });
+    await page.evaluate(() => document.fonts.ready);
+    const png = await page.screenshot({ animations: 'disabled', timeout: 10000 });
+    await sharp(png).resize(800).webp({ quality: 86 }).toFile(output);
+  } finally {
+    await page.close();
+  }
+}
+
+/** @type {ReturnType<typeof chromium.launch> | undefined} */
+let browser;
+async function inspect({ name, pushed_at, description, language, topics }) {
+  const config = overrides[name] ?? {};
+  const url = `${origin}/${name}/${config.path ?? ''}`;
+  const file = `public/previews/${name}.webp`;
+  const site = { pushed: pushed_at, live: false };
+  if (!config.description) site.description = description?.slice(0, 125) || `Explore ${name} on GitHub Pages.`;
+  if (!config.tags) site.tags = topics.length ? topics.slice(0, 2) : [language || 'Web'];
+  try {
+    const response = await get(url);
+    if (!response.ok && ![404, 410].includes(response.status)) throw Error(`HTTP ${response.status}`);
+    site.live = response.ok;
+    await response.body?.cancel();
+  } catch (error) {
+    console.warn(`${name}: ${error.message}; keeping previous availability.`);
+    site.live = previous[name]?.live ?? false;
+  }
+  sites[name] = site;
+  if (!site.live || config.cover || (previous[name]?.pushed === pushed_at && existsSync(file))) return;
+  browser ??= chromium.launch({ channel: process.env.CHROME_CHANNEL });
+  try {
+    await capture(await browser, url, file);
+  } catch (error) {
+    console.warn(`${name}: screenshot unavailable: ${error.message}`);
+  }
+}
+
+async function worker() {
+  while (queue.length) await inspect(queue.shift());
+}
+try {
+  await Promise.all(Array.from({ length: 4 }, worker));
+} finally {
+  await browser?.then(instance => instance.close());
+}
+const live = Object.values(sites).filter(site => site.live).length;
+if (!live) throw Error('All projects unreachable; refusing to replace the live catalog.');
+const sorted = Object.fromEntries(Object.keys(sites).sort().map(name => [name, sites[name]]));
+writeFileSync(snapshot, JSON.stringify(sorted, null, 2) + '\n');
+console.log(`${live} live sites, ${Object.keys(sites).length - live} repository links.`);
