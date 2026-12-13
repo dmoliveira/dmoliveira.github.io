@@ -4,7 +4,7 @@ import {
   FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
   Play, ScanEye, Search, Shapes, Shuffle, SquareTerminal, X,
 } from '@lucide/astro';
-import { cv, github, groups, name, projects } from '../catalog';
+import { cv, focusAreas, github, groups, name, projects } from '../catalog';
 import Card from '../components/Card.astro';
 import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
@@ -122,7 +122,7 @@ const icons: Record<string, typeof Bot> = {
       <section class="about" aria-label="About the library">
         <div>
           <h2>About this library</h2>
-          <p>I’m <a href={cv}>{name}</a>, an engineering leader based in Melbourne, Australia. I lead machine learning teams and specialise in personalised search, recommender systems, computer vision and AI agents.</p>
+          <p>I’m <a href={cv}>{name}</a>, an engineering leader based in Melbourne, Australia. I lead machine learning teams and specialise in {focusAreas}.</p>
         </div>
         <div>
           {observatory && <details>

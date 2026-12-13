@@ -7,6 +7,7 @@ export const github = 'https://github.com/dmoliveira';
 export const linkedin = 'https://www.linkedin.com/in/dmztheone/';
 export const cv = `${base}/my-cv-public/cv/human/`;
 export const name = 'Diego Marinho de Oliveira';
+export const focusAreas = 'AI agents, generative AI, computer vision, personalised search and recommender systems';
 
 export const categories = {
   agents: { title: 'AI & agents', collection: 'professional' },

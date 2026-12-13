@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { base, cv, groups, linkedin, name, projects, type Card } from '../catalog';
+import { base, cv, focusAreas, groups, linkedin, name, projects, type Card } from '../catalog';
 import { banners } from '../banners';
 
 // Plain text from future GitHub API discoveries must stay text in Markdown and HTML.
@@ -52,7 +52,7 @@ ${banner}
 
 **Engineering leadership & applied AI** · 10+ years in machine learning
 
-I set technical direction, mentor engineers and lead teams that take AI systems from research to production. My work spans personalised search, recommender systems, computer vision and AI agents.
+I set technical direction, mentor engineers and lead teams that take AI systems from research to production. My work spans ${focusAreas}.
 
 **[Browse in 3D →](${base}/?view=3d)** &nbsp; · &nbsp; [All ${projects.length} projects](${base}/?collection=all) &nbsp; · &nbsp; [CV](${cv}) &nbsp; · &nbsp; [Research & talks](${cv}#recognition) &nbsp; · &nbsp; [LinkedIn](${linkedin})
 
