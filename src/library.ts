@@ -3,6 +3,7 @@ const buttons = (selector: string) => [...document.querySelectorAll<HTMLButtonEl
 const root = document.documentElement;
 const grid = get('#projects');
 const query = get<HTMLInputElement>('#query');
+const tour = get<HTMLButtonElement>('#tour');
 const sort = get<HTMLSelectElement>('#sort');
 const scopes = [...document.querySelectorAll<HTMLAnchorElement>('[data-scope]')];
 const filters = buttons('[data-filter]');
@@ -96,6 +97,7 @@ function render() {
   });
   const filtering = Boolean(category || query.value || tag);
   const count = visible.length;
+  tour.disabled = count === 0;
   const result = get('#result');
   result.textContent = `${count} project${count === 1 ? '' : 's'}${tag ? ` tagged “${tag}”` : ''}`;
   get('#reset').hidden = !filtering;
@@ -161,6 +163,19 @@ function search() {
   update();
 }
 query.oninput = search;
+query.onkeydown = event => {
+  if (event.key === 'Enter' && !event.isComposing && visible.length) {
+    event.preventDefault();
+    showPreview(visible[0]);
+  }
+};
+let previousPick: Project | undefined;
+tour.onclick = () => {
+  const choices = visible.length > 1 ? visible.filter(card => card !== previousPick) : visible;
+  if (!choices.length) return;
+  previousPick = choices[Math.floor(Math.random() * choices.length)];
+  showPreview(previousPick);
+};
 get('#clear').onclick = () => { query.value = ''; search(); query.focus(); };
 get('#reset').onclick = () => { category = ''; tag = ''; query.value = ''; search(); };
 sort.onchange = () => update();
