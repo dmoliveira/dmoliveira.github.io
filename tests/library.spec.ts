@@ -64,6 +64,31 @@ test('keyboard search and Surprise me stay within the current selection', async 
   await expect(preview).toBeHidden();
 });
 
+test('tours cross collections, share a stop and return to the chosen mobile topic', async ({page}) => {
+  await page.setViewportSize({width: 320, height: 568});
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('/');
+  const topic = page.getByLabel('Filter by topic');
+  await topic.selectOption('tools');
+  const selection = page.url();
+  await page.getByRole('button', { name: 'Take the Languages tour' }).click();
+  const dialog = page.locator('#preview');
+  await expect(dialog).toHaveAccessibleName('Spanish Immersion');
+  await page.keyboard.press('ArrowRight');
+  await expect(dialog).toHaveAccessibleName('Learn Chinese');
+  await dialog.getByRole('button', { name: 'Save project' }).click();
+  await dialog.getByRole('button', { name: 'Copy tour link' }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Tour link copied');
+  const link = await page.evaluate(() => navigator.clipboard.readText());
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL(selection);
+  await expect(topic).toHaveValue('tools');
+  await page.goto(link);
+  await expect(dialog).toHaveAccessibleName('Learn Chinese');
+  await dialog.getByRole('button', { name: 'Next project' }).click();
+  await expect(dialog).toHaveAccessibleName('Verso');
+});
+
 test('every card and image resolves to the same destination as the profile', async ({page, request}) => {
   const profile = readFileSync('dist/profile.md','utf8');
   await page.goto('/?collection=all');

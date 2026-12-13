@@ -1,4 +1,5 @@
 import { createShelf } from './shelf';
+import { tours } from './tours';
 
 const get = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const buttons = (selector: string) => [...document.querySelectorAll<HTMLButtonElement>(selector)];
@@ -10,6 +11,7 @@ const tour = get<HTMLButtonElement>('#tour');
 const sort = get<HTMLSelectElement>('#sort');
 const scopes = [...document.querySelectorAll<HTMLAnchorElement>('[data-scope]')];
 const filters = buttons('[data-filter]');
+const topic = get<HTMLSelectElement>('#topic');
 const layouts = buttons('button[data-view]');
 const empty = get('.empty');
 const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -26,6 +28,11 @@ type Project = typeof cards[number];
 const dialog = get<HTMLDialogElement>('#preview');
 const reader = get<HTMLDialogElement>('#reader');
 const shelf = createShelf<Project>(remember);
+const routes = tours.map(({ id, title, stops }) => ({
+  id, title, stops,
+  projects: stops.flatMap(stop => cards.filter(card => card.id === stop.id)),
+}));
+let route: typeof routes[number] | undefined;
 let selected: Project | undefined;
 let visible: Project[] = [];
 
@@ -67,13 +74,16 @@ function render() {
     tab.setAttribute('aria-current', tab.dataset.scope === scope ? 'page' : 'false');
     if (tab.dataset.scope === 'saved') tab.querySelector('small')!.textContent = String(saved.size);
   }
-  for (const chip of filters) {
+  for (const [index, chip] of filters.entries()) {
     const { parent, filter } = chip.dataset;
     chip.hidden = !!filter && (scope === 'saved'
       ? !cards.some(c => saved.has(c.id) && c.category === filter) && category !== filter
       : scope !== 'all' && parent !== scope);
     chip.setAttribute('aria-pressed', String(filter === category));
+    const option = topic.options[index];
+    option.disabled = option.hidden = chip.hidden;
   }
+  topic.value = category;
   query.placeholder = category || tag || scope === 'experiments' || scope === 'saved' ? 'Search this selection…' : searchHint;
   query.setAttribute('aria-label', query.placeholder.slice(0, -1));
   get('#clear').hidden = !query.value;
@@ -132,10 +142,12 @@ function fromURL() {
   const project = cards.find(c => c.id === params.get('project'));
   const in3D = params.get('view') === '3d';
   const book = in3D ? cards.find(c => c.id === params.get('book')) : undefined;
+  route = in3D ? undefined : routes.find(r => r.id === params.get('tour') && r.projects.length);
   category = chip?.dataset.filter ?? '';
   tag = params.get('tag') ?? '';
   query.value = params.get('q') ?? '';
-  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : book?.collection ?? project?.collection ?? 'professional');
+  const collection = book?.collection ?? (route ? undefined : project?.collection);
+  scope = tab?.dataset.scope ?? chip?.dataset.parent ?? (query.value || tag ? 'all' : collection ?? 'professional');
   if (category && !['all', 'saved', chip?.dataset.parent].includes(scope)) category = '';
   sort.value = params.get('sort') ?? 'featured';
   if (!sort.value) sort.value = 'featured';
@@ -143,7 +155,8 @@ function fromURL() {
   render();
   if (in3D) shelf.show(book?.id, params.get('page'));
   else if (reader.open) reader.close();
-  if (project && !project.el.hidden) showPreview(project, false);
+  if (route) showPreview(project && route.projects.includes(project) ? project : route.projects[0], false);
+  else if (project && !project.el.hidden) showPreview(project, false);
   else if (dialog.open) dialog.close();
 }
 window.addEventListener('popstate', fromURL);
@@ -158,11 +171,13 @@ scopes.forEach(tab => tab.onclick = event => {
   globalSearch = false;
   update(true);
 });
-filters.forEach(chip => chip.onclick = () => {
-  category = category === chip.dataset.filter ? '' : chip.dataset.filter!;
+function chooseTopic(value: string) {
+  category = value;
   globalSearch = false;
   update(true);
-});
+}
+filters.forEach(chip => chip.onclick = () => chooseTopic(category === chip.dataset.filter ? '' : chip.dataset.filter!));
+topic.onchange = () => chooseTopic(topic.value);
 function search() {
   if (query.value && scope === 'professional' && !category) {
     globalSearch = true;
@@ -181,6 +196,14 @@ query.onkeydown = event => {
   }
 };
 let previousPick: Project | undefined;
+for (const item of routes) {
+  const button = get<HTMLButtonElement>(`[data-tour="${item.id}"]`);
+  button.hidden = !item.projects.length;
+  button.onclick = () => {
+    route = item;
+    showPreview(item.projects[0]);
+  };
+}
 tour.onclick = () => {
   const choices = visible.length > 1 ? visible.filter(card => card !== previousPick) : visible;
   if (!choices.length) return;
@@ -219,8 +242,17 @@ function toggleSave(card: Project) {
 function showPreview(card: Project, writeURL = true) {
   selected = card;
   const { el, link, title, save } = card;
-  get('#position').textContent = `${visible.indexOf(card)+1} / ${visible.length}`;
-  for (const button of buttons('#previous, #next')) button.disabled = visible.length < 2;
+  const sequence = route?.projects ?? visible;
+  get('#position').textContent = `${sequence.indexOf(card)+1} / ${sequence.length}`;
+  for (const button of buttons('#previous, #next')) button.disabled = sequence.length < 2;
+  const prompt = route?.stops.find(stop => stop.id === card.id)?.prompt;
+  get('#tour-title').hidden = !route;
+  get('#tour-title').textContent = route ? `${route.title} tour` : '';
+  get('.tour-stop').hidden = !prompt;
+  get('.tour-stop span').textContent = prompt ?? '';
+  const copy = get('#copy-link');
+  copy.title = route ? 'Copy tour link' : 'Copy project link';
+  copy.setAttribute('aria-label', copy.title);
   const image = new Image();
   const picture = el.dataset.preview || el.querySelector('img')?.src;
   const frame = get('#preview-image');
@@ -253,14 +285,16 @@ function showPreview(card: Project, writeURL = true) {
   if (writeURL) {
     const url = new URL(location.href);
     url.searchParams.set('project', card.id);
+    if (route) url.searchParams.set('tour', route.id);
     history.replaceState(null, '', url);
   }
 }
 
 function step(direction: number) {
-  if (selected && visible.length > 1) {
-    const index = (visible.indexOf(selected) + direction + visible.length) % visible.length;
-    showPreview(visible[index]);
+  const sequence = route?.projects ?? visible;
+  if (selected && sequence.length > 1) {
+    const index = (sequence.indexOf(selected) + direction + sequence.length) % sequence.length;
+    showPreview(sequence[index]);
   }
 }
 get('#previous').onclick = () => step(-1);
@@ -270,16 +304,19 @@ get('#open-project').onclick = () => { if (selected) remember(selected); };
 get('#save-preview').onclick = () => {
   if (!selected) return;
   toggleSave(selected);
-  if (selected.el.hidden) dialog.close();
+  if (!route && selected.el.hidden) dialog.close();
   else showPreview(selected, false);
 };
 get('#copy-link').onclick = async () => {
   if (!selected) return;
-  const link = selected.detail.href;
+  const link = route
+    ? new URL(`/?${new URLSearchParams({ tour: route.id, project: selected.id })}`, location.href).href
+    : selected.detail.href;
+  const message = route ? 'Tour link copied' : 'Project link copied';
   const status = get('#copy-status');
   try {
     await navigator.clipboard.writeText(link);
-    status.textContent = 'Project link copied';
+    status.textContent = message;
   } catch {
     status.textContent = link;
   }
@@ -288,7 +325,8 @@ dialog.onclick = event => {
   if (event.target === dialog) dialog.close();
 };
 dialog.onclose = () => {
-  const removed = selected?.el.hidden;
+  const removed = !route && selected?.el.hidden;
+  route = undefined;
   selected = undefined;
   update();
   if (removed) get('[data-scope="saved"]').focus();

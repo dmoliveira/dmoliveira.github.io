@@ -1,10 +1,11 @@
 ---
 import {
   ArrowDownUp, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Bot, BriefcaseBusiness, ChevronDown,
-  FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
+  Compass, FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
   Play, ScanEye, Search, Shapes, Shuffle, SquareTerminal, X,
 } from '@lucide/astro';
 import { cv, focusAreas, github, groups, name, projects } from '../catalog';
+import { tours } from '../tours';
 import Card from '../components/Card.astro';
 import Head from '../components/Head.astro';
 import Masthead from '../components/Masthead.astro';
@@ -57,6 +58,14 @@ const icons: Record<string, typeof Bot> = {
               <Shuffle size={17} aria-hidden="true" /><span>Surprise me</span>
             </button>
           </div>
+          <div class="tours interactive" role="group" aria-label="Guided project tours">
+            <span><Compass size={17} aria-hidden="true" /> Tours</span>
+            {tours.map(({ id, title }) =>
+              <button data-tour={id} aria-haspopup="dialog" type="button" aria-label={`Take the ${title} tour`}>
+                {title}<ArrowUpRight size={13} aria-hidden="true" />
+              </button>
+            )}
+          </div>
         </div>
         <div class="shelf-home"><Shelf /></div>
         <button type="button" id="motion" class="icon-button interactive" aria-label="Pause animation" hidden>
@@ -96,6 +105,13 @@ const icons: Record<string, typeof Bot> = {
           </div>
         </div>
         <div class="filters">
+          <label class="topic-picker">
+            <select id="topic" aria-label="Filter by topic">
+              <option value="">All topics</option>
+              {groups.map(([key, info]) => <option value={key}>{info.title}</option>)}
+            </select>
+            <ChevronDown size={14} aria-hidden="true"/>
+          </label>
           <div id="categories" role="group" aria-label="Categories">
             <button type="button" class="chip" data-filter="" aria-pressed="true">All</button>
             {groups.map(([key, info]) => {

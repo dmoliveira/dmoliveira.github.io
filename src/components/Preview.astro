@@ -6,6 +6,7 @@ import { ArrowRight, ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X 
     <button class="icon-button" type="button" id="previous" aria-label="Previous project"><ChevronLeft size={18} /></button>
     <span id="position"></span>
     <button class="icon-button" type="button" id="next" aria-label="Next project"><ChevronRight size={18} /></button>
+    <span id="tour-title" hidden></span>
     <button class="icon-button" type="button" id="close" aria-label="Close preview" autofocus><X size={20} /></button>
   </div>
   <div id="preview-image"></div>
@@ -16,6 +17,10 @@ import { ArrowRight, ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X 
     </div>
     <h2 id="preview-title" aria-live="polite"></h2>
     <p id="preview-description"></p>
+    <div class="tour-stop" hidden>
+      <strong>Try this</strong>
+      <span aria-live="polite"></span>
+    </div>
     <div class="preview-actions">
       <a id="open-project" target="_blank" rel="noopener"><span></span><ArrowUpRight size={16} aria-hidden="true"/></a>
       <a id="open-source" target="_blank" rel="noopener"></a>
