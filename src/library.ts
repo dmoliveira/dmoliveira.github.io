@@ -15,6 +15,7 @@ const cards = [...grid.querySelectorAll('article')].map(el => ({
   tags: [...el.querySelectorAll('.tag')].map(tag => tag.textContent),
   haystack: normalize(el.dataset.search!), save: el.querySelector<HTMLButtonElement>('.save')!,
   link: el.querySelector<HTMLAnchorElement>('.primary')!,
+  detail: el.querySelector<HTMLAnchorElement>('.detail')!,
   preview: el.querySelector<HTMLButtonElement>('.preview')!,
 }));
 type Project = typeof cards[number];
@@ -48,11 +49,6 @@ layouts.forEach(b => b.onclick = () => {
   setLayout(b.dataset.view!);
   store('view', root.dataset.view!);
 });
-get('#theme').onclick = () => {
-  root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
-  store('theme', root.dataset.theme);
-};
-
 const descriptions: Record<string, string> = {
   professional: 'AI systems, developer tools and applied research.',
   experiments: 'Browser games, learning tools and personal projects.',
@@ -213,12 +209,13 @@ function showPreview(card: Project, writeURL = true) {
   get('#preview-topic').textContent = `${el.dataset.topic}  ·  Updated ${date}`;
   get<HTMLAnchorElement>('#open-project').href = link.href;
   get('#open-project span').textContent = el.dataset.live === 'yes' ? 'Open project' : 'Open repository';
+  get<HTMLAnchorElement>('#preview-detail').href = card.detail.href;
   const source = el.querySelector<HTMLAnchorElement>('.source');
   const secondary = get<HTMLAnchorElement>('#open-source');
   secondary.hidden = !source;
   if (source) {
     secondary.href = source.href;
-    secondary.textContent = source.title === 'Full CV' ? 'Full CV' : 'Source code';
+    secondary.textContent = card.id === 'my-cv-public' ? 'Full CV' : 'Source code';
   }
   const bookmark = get('#save-preview');
   bookmark.title = save.title;
@@ -251,7 +248,7 @@ get('#save-preview').onclick = () => {
 };
 get('#copy-link').onclick = async () => {
   if (!selected) return;
-  const link = `${location.origin}/?project=${encodeURIComponent(selected.id)}`;
+  const link = selected.detail.href;
   const status = get('#copy-status');
   try {
     await navigator.clipboard.writeText(link);

@@ -1,0 +1,77 @@
+---
+import { base, categories, cv, github, linkedin, name, projects, type Card } from '../catalog';
+
+interface Props { project?: Card }
+const { project } = Astro.props;
+const title = `${project?.headline ?? 'AI engineering projects & developer tools'} · ${name}`;
+const description = project?.summary ?? `Explore ${name}’s AI agents, computer vision case studies, developer tools and research guides. Browse ${projects.length} projects with previews and source links.`;
+const url = base + (project?.detail ?? '/');
+const cover = project?.image ? `${base}/cards/${project.repo}.jpg` : `${base}/library.png?v=2`;
+const alt = project?.image ? project.alt || project.title : 'Project library, illustrated with the Melbourne skyline at dusk';
+const author = { '@id': `${base}/#diego` };
+const site = { '@id': `${base}/#website` };
+const page = { '@id': `${url}#page`, name: title, description, url, inLanguage: 'en-AU', isPartOf: site, author, image: cover };
+const entities = [
+  {
+    '@type': 'Person', ...author, name, url: cv, sameAs: [github, linkedin],
+    jobTitle: 'Senior Engineering Manager / Principal AI', homeLocation: { '@type': 'City', name: 'Melbourne, Australia' },
+  },
+  { '@type': 'WebSite', ...site, name: `${name} · Project library`, url: `${base}/`, publisher: author },
+  project ? {
+    '@type': 'WebPage', ...page,
+    breadcrumb: {
+      '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Project library', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: project.title, item: url },
+      ],
+    },
+    mainEntity: {
+      '@type': 'CreativeWork', '@id': `${url}#project`, name: project.title, description,
+      author, url: project.url, image: cover, genre: categories[project.category].title, keywords: project.tags,
+    },
+  } : {
+    '@type': 'CollectionPage', ...page,
+    mainEntity: {
+      '@type': 'ItemList', name: 'Project library', numberOfItems: projects.length,
+      itemListElement: projects.map((p, i) => ({
+        '@type': 'ListItem', position: i + 1, name: p.title, url: base + p.detail,
+      })),
+    },
+  },
+];
+// Public repository descriptions can include HTML, including a closing script tag.
+const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': entities }).replaceAll('<', '\\u003c');
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={name} />
+<meta name="robots" content="max-image-preview:large" />
+<link rel="canonical" href={url} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<meta property="og:title" content={title} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={`${name} · Project library`} />
+<meta property="og:locale" content="en_AU" />
+<meta property="og:url" content={url} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={cover} />
+<meta property="og:image:type" content={project?.image ? 'image/jpeg' : 'image/png'} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={cover} />
+<meta name="twitter:image:alt" content={alt} />
+<script type="application/ld+json" set:html={json}></script>
+<script is:inline>
+  const root = document.documentElement;
+  root.classList.add('js');
+  try {
+    root.dataset.theme = localStorage.getItem('library:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    root.dataset.motion = localStorage.getItem('library:motion') || 'on';
+    if (location.pathname === '/') root.dataset.view = localStorage.getItem('library:view') || 'grid';
+  } catch {}
+</script>

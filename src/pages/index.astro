@@ -1,16 +1,18 @@
 ---
 import {
   ArrowDownUp, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Bot, BriefcaseBusiness, ChevronDown,
-  FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Moon,
-  ScanEye, Search, Shapes, SquareTerminal, Sun, X,
+  FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
+  Play, ScanEye, Search, Shapes, SquareTerminal, X,
 } from '@lucide/astro';
-import { base, cv, github, groups, linkedin, name, projects } from '../catalog';
+import { cv, github, groups, name, projects } from '../catalog';
 import Card from '../components/Card.astro';
+import Head from '../components/Head.astro';
+import Masthead from '../components/Masthead.astro';
 import Preview from '../components/Preview.astro';
 import '../style.css';
 
-const title = `Project library · ${name}`;
-const description = 'Explore Diego Marinho de Oliveira’s AI engineering projects, computer vision case studies, developer tools, research guides and experiments.';
+const observatory = projects.find(p => p.repo === 'coding-agent-observability');
+const vision = projects.find(p => p.repo === 'my-cv-public');
 const scopes = [
   { id: 'professional', label: 'Professional', Icon: BriefcaseBusiness },
   { id: 'experiments', label: 'Experiments', Icon: FlaskConical },
@@ -23,55 +25,19 @@ const icons: Record<string, typeof Bot> = {
 };
 ---
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="author" content={name} />
-    <link rel="canonical" href={`${base}/`} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={title} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={`${base}/`} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${base}/library.png?v=2`} />
-    <meta property="og:image:alt" content="Diego's project library, illustrated with the Melbourne skyline at dusk" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      const root = document.documentElement;
-      root.classList.add('js');
-      try {
-        root.dataset.theme = localStorage.getItem('library:theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        root.dataset.view = localStorage.getItem('library:view') || 'grid';
-      } catch {}
-    </script>
-  </head>
+<html lang="en-AU">
+  <head><Head /></head>
   <body id="top">
     <a class="skip" href="#projects">Skip to projects</a>
     <header>
-      <picture class="skyline" aria-hidden="true">
-        <source media="(max-width: 740px)" srcset="/melbourne-small.webp"/>
-        <img src="/melbourne.webp" alt="" width="2400" height="960" fetchpriority="high" />
-      </picture>
-      <div class="wrap masthead">
-        <a href="/" class="identity" aria-label={`${name} · Project library`}>
-          <svg viewBox="0 0 52 32" width="45" height="28" aria-hidden="true">
-            <path fill="currentColor" fill-rule="evenodd" d="M1 2h10a14 14 0 1 1 0 28H1zm6 5.5v17h4a8.5 8.5 0 1 0 0-17z"/>
-            <path fill="#ffcf90" d="M27 30V2h5.7L39 14l6.3-12H51v28h-5.8V13.3L39 24.4l-6.2-11.1V30z"/>
-          </svg>
-          <span>Diego Marinho<span class="surname"> de Oliveira</span></span>
-        </a>
-        <nav aria-label="Profile links" class="links">
-          {[[cv, 'CV'], [linkedin, 'LinkedIn'], [github, 'GitHub']].map(([url, label]) =>
-            <a href={url} target="_blank" rel="noopener">{label}<ArrowUpRight size={14} aria-hidden="true"/></a>
-          )}
-          <button type="button" id="theme" class="icon-button interactive" aria-label="Toggle color theme">
-            <Moon size={18} aria-hidden="true" class="moon"/><Sun size={18} aria-hidden="true" class="sun"/>
-          </button>
-        </nav>
+      <div class="skyline" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 740px)" srcset="/melbourne-small.webp"/>
+          <img src="/melbourne.webp" alt="" width="2400" height="960" fetchpriority="high" />
+        </picture>
+        <canvas></canvas>
       </div>
+      <Masthead />
       <div class="wrap intro">
         <h1>Project library</h1>
         <p id="subtitle">AI systems, developer tools and applied research.</p>
@@ -81,6 +47,10 @@ const icons: Record<string, typeof Bot> = {
           <button id="clear" class="icon-button" aria-label="Clear search" type="button" hidden><X size={16} /></button>
           <kbd>/</kbd>
         </div>
+        <button type="button" id="motion" class="icon-button interactive" aria-label="Pause animation" hidden>
+          <Pause size={14} fill="currentColor" aria-hidden="true" class="pause"/>
+          <Play size={14} fill="currentColor" aria-hidden="true" class="play"/>
+        </button>
       </div>
     </header>
     <main class="wrap">
@@ -137,6 +107,22 @@ const icons: Record<string, typeof Bot> = {
         <h2></h2><p></p>
         <a href="?collection=all">Browse all projects <ArrowUpRight size={16} /></a>
       </div>
+      <section class="about" aria-label="About the library">
+        <div>
+          <h2>About this library</h2>
+          <p>I’m <a href={cv}>{name}</a>, an engineering leader based in Melbourne, Australia. I’ve built AI systems for real estate at REA Group and job recommendations at SEEK.</p>
+        </div>
+        <div>
+          {observatory && <details>
+            <summary>How can I trace a coding agent locally?<ChevronDown size={17} aria-hidden="true"/></summary>
+            <p>Run <a href={observatory.detail}>AI Observatory with Docker Compose</a> to capture OpenCode sessions with OpenTelemetry and inspect model calls, tool latency and token costs in Langfuse.</p>
+          </details>}
+          {vision && <details>
+            <summary>How does computer vision improve property listings?<ChevronDown size={17} aria-hidden="true"/></summary>
+            <p>At REA Group, I combined photos and listing text to identify more than 45 property features, including solar panels that the description might omit. <a href={vision.detail}>See the computer vision case study.</a></p>
+          </details>}
+        </div>
+      </section>
     </main>
     <Preview />
     <footer class="wrap">
@@ -145,5 +131,6 @@ const icons: Record<string, typeof Bot> = {
       <a href="#top">Back to top <ArrowUp size={15} aria-hidden="true"/></a>
     </footer>
     <script src="../library.ts"></script>
+    <script src="../motion.ts"></script>
   </body>
 </html>

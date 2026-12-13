@@ -1,0 +1,28 @@
+---
+import { ArrowUpRight, Moon, Sun } from '@lucide/astro';
+import { cv, github, linkedin, name } from '../catalog';
+---
+<div class="wrap masthead">
+  <a href="/" class="identity" aria-label={`${name} · Project library`}>
+    <svg viewBox="0 0 52 32" width="45" height="28" aria-hidden="true">
+      <path fill="currentColor" fill-rule="evenodd" d="M1 2h10a14 14 0 1 1 0 28H1zm6 5.5v17h4a8.5 8.5 0 1 0 0-17z"/>
+      <path fill="#ffcf90" d="M27 30V2h5.7L39 14l6.3-12H51v28h-5.8V13.3L39 24.4l-6.2-11.1V30z"/>
+    </svg>
+    <span>Diego Marinho<span class="surname"> de Oliveira</span></span>
+  </a>
+  <nav aria-label="Profile links" class="links">
+    {[[cv, 'CV'], [linkedin, 'LinkedIn'], [github, 'GitHub']].map(([url, label]) =>
+      <a href={url} target="_blank" rel="noopener">{label}<ArrowUpRight size={14} aria-hidden="true"/></a>
+    )}
+    <button type="button" id="theme" class="icon-button interactive" aria-label="Toggle color theme">
+      <Moon size={18} aria-hidden="true" class="moon"/><Sun size={18} aria-hidden="true" class="sun"/>
+    </button>
+  </nav>
+</div>
+<script>
+  document.querySelector<HTMLButtonElement>('#theme')!.onclick = () => {
+    const root = document.documentElement;
+    root.dataset.theme = getComputedStyle(root).colorScheme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('library:theme', root.dataset.theme); } catch {}
+  };
+</script>

@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { base, cv, groups, linkedin, name, projects, type Card } from '../catalog';
+import { banners } from '../banners';
 
 // Plain text from future GitHub API discoveries must stay text in Markdown and HTML.
 function escape(text: string) {
@@ -8,8 +9,8 @@ function escape(text: string) {
 }
 
 // GitHub proxies README images. Change the URL only when the illustration changes.
-function image(path: string) {
-  const hash = createHash('sha256').update(readFileSync(`public${path}`)).digest('hex').slice(0, 10);
+function image(path: string, content: string | Buffer = readFileSync(`public${path}`)) {
+  const hash = createHash('sha256').update(content).digest('hex').slice(0, 10);
   return `${base}${path}?v=${hash}`;
 }
 
@@ -18,7 +19,7 @@ function card(p: Card) {
   const tags = p.tags.map(tag => `<a href="${base}/?collection=all&amp;tag=${encodeURIComponent(tag)}"><code>${escape(tag)}</code></a>`).join(' ');
   return `<td width="50%" valign="top">
 <a href="${p.url}">${cover}<strong>${escape(p.title)} ↗</strong></a><br>
-${escape(p.description)}<br><br>${tags} · <a href="${base}/?project=${p.repo}">Preview</a>
+${escape(p.description)}<br><br>${tags} · <a href="${base}${p.detail}">Details</a>
 </td>`;
 }
 
@@ -40,7 +41,9 @@ export function GET() {
   // GFM splits a multi-line picture into disconnected HTML blocks.
   const banner = [
     `<a href="${base}/"><picture>`,
+    `<source media="(max-width: 620px) and (prefers-reduced-motion: no-preference)" srcset="${image('/banners/mobile.svg', banners.mobile)}">`,
     `<source media="(max-width: 620px)" srcset="${image('/profile-mobile.webp')}">`,
+    `<source media="(prefers-reduced-motion: no-preference)" srcset="${image('/banners/desktop.svg', banners.desktop)}">`,
     `<img src="${image('/profile.webp')}" width="100%" alt="${name} — Melbourne, Australia. Open my project library.">`,
     '</picture></a>',
   ].join('');

@@ -21,6 +21,7 @@ export const categories = {
 type Category = keyof typeof categories;
 type Project = {
   title: string; category: Category; description: string; tags: string[];
+  headline: string; summary: string; question: string; answer: string; artwork: string;
   cover: string; path: string; hidden: boolean; featured: boolean;
 };
 type Site = { live: boolean; pushed: string; description?: string; tags?: string[] };
@@ -45,12 +46,18 @@ export const projects = [...ordered]
     if (entry.featured && collection !== 'professional') {
       throw Error(`${repo}: only professional work can be featured on the profile`);
     }
+    if (Boolean(entry.question) !== Boolean(entry.answer)) throw Error(`${repo}: supply both a question and an answer`);
+    const description = entry.description ?? site.description ?? `Explore ${repo}.`;
+    const title = entry.title ?? repo.replace(/[-_]/g, ' ');
     return {
       repo, category, collection, source, live: site.live, pushed: site.pushed,
       image: illustrated ? cover : preview, preview, illustrated,
+      detail: `/projects/${repo}/`,
       url: site.live ? `${base}/${repo}/${entry.path ?? ''}` : source,
-      title: entry.title ?? repo.replace(/[-_]/g, ' '),
-      description: entry.description ?? site.description ?? `Explore ${repo}.`,
+      title, headline: entry.headline ?? title,
+      alt: illustrated ? entry.artwork ?? '' : `Screenshot of ${title}`,
+      description, summary: entry.summary ?? description,
+      question: entry.question, answer: entry.answer,
       tags: entry.tags ?? site.tags ?? [],
       featured: Boolean(entry.featured),
     };

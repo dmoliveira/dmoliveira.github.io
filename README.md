@@ -2,7 +2,7 @@
 
 [Professional work](https://dmoliveira.github.io/) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
 
-One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser. Press `/` to search. Choose **Preview** for a screenshot, use the arrow keys to browse the current selection, or copy a project link to share it.
+One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser. Press `/` to search. Choose **Preview** for a screenshot and use the arrow keys to browse. **Details** and the copy-link button share the project's permanent page.
 
 ## Update a project
 
@@ -13,6 +13,11 @@ example-repo:
   title: Example
   category: tools
   description: A short sentence about what someone can do with the project.
+  headline: Example – Short descriptive page title
+  summary: A self-contained description for the project page and link previews.
+  question: What would someone want to know before trying this project?
+  answer: A concrete answer with an example or a first step.
+  artwork: A description of the cover illustration for screen readers.
   tags: [Python, CLI]
   featured: true
 ```
@@ -27,9 +32,17 @@ example-repo:
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.
 - The profile introduction and table layout live in [src/pages/profile.md.ts](src/pages/profile.md.ts). The profile README is generated; edit the source here.
 
+## Discovery and sharing
+
+Each project has a static `/projects/<repo>/` page. Add `summary`, `question` and `answer` to provide context beyond the card. `headline` defaults to `title`; `summary` defaults to `description`. The build generates the canonical links, JSON-LD, social cards, [sitemap](https://dmoliveira.github.io/sitemap.xml) and [plain-text directory](https://dmoliveira.github.io/llms.txt). Filter URLs resolve to the gallery canonical. Existing `/?project=<repo>` links still open the quick preview.
+
 ## Artwork
 
 The Melbourne banner and project covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
+
+The build makes 480px thumbnails and 1200 × 630 JPEG social previews from the catalog images. The animated header uses a Three.js camera with a 2D canvas renderer. `public/tram.webp` and `public/riverbank.webp` are a cutout and a background patch aligned to the 2400 × 960 panorama in `src/skyline.ts`. The static picture works without JavaScript. Animation loads after the picture, pauses offscreen or during previews, and honours the pause button and reduced-motion preference.
+
+The separate GitHub profile banners in `src/banners.ts` embed the desktop and mobile WebP prints in self-contained SVGs. A short light trail plays once. The README selects the still images for readers who prefer reduced motion.
 
 ## Publishing
 

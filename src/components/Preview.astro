@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X } from '@lucide/astro';
 ---
 <dialog id="preview" aria-labelledby="preview-title" aria-describedby="preview-description">
   <div class="preview-bar">
@@ -10,7 +10,10 @@ import { ArrowUpRight, Bookmark, ChevronLeft, ChevronRight, Link, X } from '@luc
   </div>
   <div id="preview-image"></div>
   <div class="preview-body">
-    <div id="preview-topic"></div>
+    <div class="preview-info">
+      <div id="preview-topic"></div>
+      <a class="detail" id="preview-detail">Details <ArrowRight size={15} aria-hidden="true"/></a>
+    </div>
     <h2 id="preview-title" aria-live="polite"></h2>
     <p id="preview-description"></p>
     <div class="preview-actions">
