@@ -62,7 +62,7 @@ I set technical direction, mentor engineers and lead teams that take AI systems 
 ${rows.join('\n')}
 </table>
 
-**[Professional work](${base}/)** &nbsp; · &nbsp; [Computer vision](${base}/?category=computer-vision) &nbsp; · &nbsp; [Research & guides](${base}/?category=research) &nbsp; · &nbsp; [Experiments](${base}/?collection=experiments)
+**[Professional work](${base}/)** &nbsp; · &nbsp; [Machine learning](${base}/?category=machine-learning) &nbsp; · &nbsp; [Labs tour](${base}/?tour=labs) &nbsp; · &nbsp; [Experiments](${base}/?collection=experiments)
 
 <details>
 <summary><strong>Professional work (${work})</strong></summary>

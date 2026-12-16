@@ -104,7 +104,10 @@ export function createShelf<T extends Book>(onOpen: (book: T) => void) {
       pose.roll *= 1 - align;
       pose.scaleY = 1 + align * (pageHeight / 3.2 - 1);
       pose.scale = 1 + align * (pageWidth / 2.4 - 1);
-      if (opening >= .36) pose.lid = Math.PI * swing;
+      if (opening >= .36) {
+        pose.lid = Math.PI * swing;
+        pose.plate = binding.querySelector<HTMLImageElement>('.plate img') ?? undefined;
+      }
     }
     binding.style.opacity = String(smooth((opening - .29) / .08));
     const reach = Math.max(0, -Math.cos(Math.PI * swing));

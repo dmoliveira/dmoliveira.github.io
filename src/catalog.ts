@@ -40,6 +40,7 @@ export const projects = [...ordered]
     if (!Object.hasOwn(categories, category)) throw Error(`${repo}: unknown category ${category}`);
     const source = `${github}/${repo}`;
     const cover = `/covers/${entry.cover ?? repo}.webp`;
+    const plate = `/plates/${repo}.webp`;
     const screenshot = `/previews/${repo}.webp`;
     const illustrated = existsSync(`public${cover}`);
     const preview = site.live && existsSync(`public${screenshot}`) ? screenshot : null;
@@ -56,6 +57,7 @@ export const projects = [...ordered]
     return {
       repo, category, collection, source, live: site.live, pushed: site.pushed,
       image: illustrated ? cover : preview, preview, illustrated, focus,
+      plate: existsSync(`public${plate}`) ? plate : undefined,
       detail: `/projects/${repo}/`,
       url: site.live ? `${base}/${repo}/${entry.path ?? ''}` : source,
       title, headline: entry.headline ?? title,

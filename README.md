@@ -33,6 +33,7 @@ example-repo:
 - Use `previewPath: '?view=compare'` to capture a different view, or `previewSelector: '#demo'` to capture a single element. Previews load only first-party resources.
 - For an illustration, add `public/covers/<repo>.webp` or set `cover` to a different filename without the extension. Use a 2:1 crop at 960 × 480. Screenshots appear in the preview dialog and provide fallback covers for new sites.
 - Set `focus` to reposition the illustration on the narrower book cover and inside plate (0 = left, 50 = centre, 100 = right).
+- For wide subjects that need a separate portrait composition, add a 3:4 print at `public/plates/<repo>.webp`. The two-page reader uses it on the inside cover; mobile keeps the landscape illustration.
 - New public, non-fork Pages repositories appear automatically under **Experiments → Other** until categorized. The profile and library repositories are excluded. Unpublished sites link to GitHub until their Pages URLs respond successfully.
 - The profile introduction and table layout live in [src/pages/profile.md.ts](src/pages/profile.md.ts). The profile README is generated; edit the source here.
 
@@ -52,7 +53,7 @@ Select **Open book** or the centre cover to read the illustrated overview. Turn 
 
 ## Artwork
 
-The Melbourne banner and original covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). The Labs covers adapt artwork from the projects themselves, and the masthead portrait comes from the [SpectraLab sticker sheet](https://dmoliveira.github.io/spectralab-3d-oscilloscope/stickers.webp). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
+The Melbourne banner and original covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). The Labs covers draw on each project's GitHub and Pages artwork. The portrait in [About this library](https://dmoliveira.github.io/#diego) comes from the [SpectraLab sticker sheet](https://dmoliveira.github.io/spectralab-3d-oscilloscope/stickers.webp). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
 
 The build makes 480px thumbnails and 1200 × 630 JPEG social previews from the catalog images. The animated header uses a Three.js camera with a 2D canvas renderer. `public/tram.webp` and `public/riverbank.webp` are a cutout and a background patch aligned to the 2400 × 960 panorama in `src/skyline.ts`. The static picture works without JavaScript. Animation loads after the picture, pauses offscreen or during previews, and honours the pause button and reduced-motion preference.
 

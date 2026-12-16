@@ -15,9 +15,10 @@ coding-agent-observability:
   featured: true
 
 scikit-learn-in-rust:
+  focus: 56
   title: Scikit-learn in Rust
   headline: Scikit-learn in Rust – Interactive machine learning notebooks
-  artwork: A golden wireframe traces two density peaks against a mountain skyline.
+  artwork: An orange crab adjusts a point on a two-peaked density plot above an open book.
   category: machine-learning
   description: Tune a model in 3D, then try the same data in Rust and Python.
   summary: I’m reimplementing scikit-learn algorithms in Rust to study how they work. Interactive notebooks pair 3D models with Rust and Python examples you can run on the same data.
@@ -27,10 +28,10 @@ scikit-learn-in-rust:
   featured: true
 
 tabrivet-rust-tabular-deep-learning:
-  focus: 92
+  focus: 62
   title: TabRivet
   headline: TabRivet – Tabular deep learning in Rust
-  artwork: Threads in the colours of an abalone shell run through a wooden loom.
+  artwork: Copper wires connect a grid of teal and ivory keys to a neural network of brass rivets.
   category: machine-learning
   description: Train neural networks on CSV data and compare them with XGBoost.
   summary: TabRivet is a Rust library and CLI for classification, regression and ranking on tabular data. Resume training mid-epoch and compare accuracy, latency and memory use with XGBoost.
@@ -90,7 +91,6 @@ my-cv-public:
   path: cv/human/#listing-features
   previewSelector: '#listing-features .project-art'
   cover: vision
-  featured: true
 
 ailoop:
   focus: 68
@@ -104,6 +104,7 @@ ailoop:
   answer: Put the work in a task file and define the loop in YAML. ailoop records its state as it runs, so you can pause the loop and resume from the saved position. The history and run statistics let you review the work without reconstructing it from terminal output.
   tags: [Python, Automation]
   cover: loop
+  featured: true
 
 llm-server:
   title: Local LLM Server

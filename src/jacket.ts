@@ -15,6 +15,7 @@ export type Pose = {
   pitch: number; yaw: number; roll: number; scale: number;
   scaleY?: number;
   lid?: number;
+  plate?: HTMLImageElement;
 };
 
 const cloth: Record<string, string> = {

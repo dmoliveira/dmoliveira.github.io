@@ -88,14 +88,16 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
     scene.add(group);
     return {
       group, prints, maps, revision: jacket.revision,
-      open(angle?: number) {
+      open(angle?: number, plate = jacket.image) {
         body.visible = angle === undefined;
         lid.rotation.y = -(angle ?? 0);
         endpaper.visible = angle !== undefined;
-        if (angle === undefined || inside.map || !jacket.image.naturalWidth) return;
-        const illustration = new Texture(jacket.image);
+        // Match the print selected by the reader's <picture> as the cover swings open.
+        if (angle === undefined || !plate.naturalWidth || inside.map?.image === plate) return;
+        inside.map?.dispose();
+        const illustration = new Texture(plate);
         illustration.colorSpace = SRGBColorSpace;
-        const crop = .75 * jacket.image.naturalHeight / jacket.image.naturalWidth;
+        const crop = Math.min(1, .75 * plate.naturalHeight / plate.naturalWidth);
         illustration.repeat.x = crop;
         illustration.offset.x = (1 - crop) * jacket.focus;
         illustration.needsUpdate = true;
@@ -157,7 +159,7 @@ export function createBookScene(canvas: HTMLCanvasElement, context: WebGL2Render
       model.group.position.set(x, y, z);
       model.group.rotation.set(pitch, yaw, roll, 'ZXY');
       model.group.scale.set(scale, pose.scaleY ?? scale, scale);
-      model.open(pose.lid);
+      model.open(pose.lid, pose.plate);
       model.prints[0].color.setScalar(1 + z * .14);
     }
     renderer.render(scene, camera);

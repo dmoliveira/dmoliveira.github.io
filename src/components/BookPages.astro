@@ -13,7 +13,10 @@ const updated = new Date(p.pushed).toLocaleDateString('en-AU', { month: 'long', 
 <template class="book-pages">
   <div class="spread" data-page="overview">
     <div class="leaf plate" style={`--focus:${p.focus}%`}>
-      {p.image && <img src={p.image} alt={p.alt} width="960" height="480"/>}
+      {p.image && <picture>
+        {p.plate && <source media="(min-width: 761px)" srcset={p.plate}/>}
+        <img src={p.image} alt={p.alt} width="960" height="480"/>
+      </picture>}
       <div class="plate-credit">
         <span>Project library</span>
         <span>{name}</span>
