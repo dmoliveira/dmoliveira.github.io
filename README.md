@@ -1,6 +1,6 @@
 # Project library
 
-[Professional work](https://dmoliveira.github.io/) · [3D library](https://dmoliveira.github.io/?view=3d) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
+[Professional work](https://dmoliveira.github.io/) · [Labs tour](https://dmoliveira.github.io/?tour=labs) · [3D library](https://dmoliveira.github.io/?view=3d) · [Experiments](https://dmoliveira.github.io/?collection=experiments) · [All projects](https://dmoliveira.github.io/?collection=all) · [GitHub profile](https://github.com/dmoliveira)
 
 One catalog powers a static Astro gallery and the `dmoliveira/dmoliveira` profile README. Search, sorting, saved projects and recent activity run locally in the browser.
 
@@ -26,7 +26,7 @@ example-repo:
 
 | Collection | Categories |
 | --- | --- |
-| Professional | `agents`, `computer-vision`, `tools`, `research` |
+| Professional | `machine-learning`, `agents`, `computer-vision`, `tools`, `research` |
 | Experiments | `games`, `learning`, `personal`, `other` |
 
 - Use `path: guide/#demo` for a specific destination inside a Pages site, or `hidden: true` to exclude it.
@@ -52,7 +52,7 @@ Select **Open book** or the centre cover to read the illustrated overview. Turn 
 
 ## Artwork
 
-The Melbourne banner and project covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
+The Melbourne banner and original covers were created with [Codex Image CLI](https://github.com/dmoliveira/codex-image-cli). The Labs covers adapt artwork from the projects themselves, and the masthead portrait comes from the [SpectraLab sticker sheet](https://dmoliveira.github.io/spectralab-3d-oscilloscope/stickers.webp). Each illustration uses a different subject with the same editorial print style: deep navy, petrol teal, warm apricot highlights, atmospheric layers and fine ink grain. Keep the subject near the center and omit words, labels and frames. Generate artwork locally, crop and compress it, then commit the finished WebP. The scheduled workflow only captures website screenshots.
 
 The build makes 480px thumbnails and 1200 × 630 JPEG social previews from the catalog images. The animated header uses a Three.js camera with a 2D canvas renderer. `public/tram.webp` and `public/riverbank.webp` are a cutout and a background patch aligned to the 2400 × 960 panorama in `src/skyline.ts`. The static picture works without JavaScript. Animation loads after the picture, pauses offscreen or during previews, and honours the pause button and reduced-motion preference.
 

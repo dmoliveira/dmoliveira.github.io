@@ -10,6 +10,7 @@ export const name = 'Diego Marinho de Oliveira';
 export const focusAreas = 'AI agents, generative AI, computer vision, personalised search and recommender systems';
 
 export const categories = {
+  'machine-learning': { title: 'Machine learning', collection: 'professional' },
   agents: { title: 'AI & agents', collection: 'professional' },
   'computer-vision': { title: 'Computer vision', collection: 'professional' },
   tools: { title: 'Developer tools', collection: 'professional' },

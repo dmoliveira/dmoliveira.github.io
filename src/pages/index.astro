@@ -1,7 +1,7 @@
 ---
 import {
   ArrowDownUp, ArrowUp, ArrowUpRight, Bookmark, BookOpen, Bot, BriefcaseBusiness, ChevronDown,
-  Compass, FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
+  ChartSpline, Compass, FlaskConical, Gamepad2, HeartPulse, Layers, LayoutGrid, Library, List, Pause,
   Play, ScanEye, Search, Shapes, Shuffle, SquareTerminal, X,
 } from '@lucide/astro';
 import { cv, focusAreas, github, groups, name, projects } from '../catalog';
@@ -25,6 +25,7 @@ const scopes = [
   { id: 'saved', label: 'Saved', Icon: Bookmark },
 ];
 const icons: Record<string, typeof Bot> = {
+  'machine-learning': ChartSpline,
   agents: Bot, 'computer-vision': ScanEye, tools: SquareTerminal, research: Library,
   games: Gamepad2, learning: BookOpen, personal: HeartPulse, other: Shapes,
 };

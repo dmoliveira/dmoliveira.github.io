@@ -80,7 +80,12 @@ async function inspect({ name, pushed_at, description, language, topics }) {
   const url = `${origin}/${name}/${config.path ?? ''}`;
   const file = `public/previews/${name}.webp`;
   const site = { pushed: pushed_at, live: false };
-  if (!config.description) site.description = description?.slice(0, 125) || `Explore ${name} on GitHub Pages.`;
+  if (!config.description) {
+    const text = description?.trim() || `Explore ${name} on GitHub Pages.`;
+    // Prefer a complete sentence on new cards while they await editorial copy.
+    site.description = text.length <= 125 ? text
+      : text.match(/^.{1,124}[.!?](?=\s)/u)?.[0] ?? `${text.slice(0, 124).replace(/\s+\S*$/, '')}…`;
+  }
   if (!config.tags) site.tags = topics.length ? topics.slice(0, 2) : [language || 'Web'];
   try {
     const response = await get(url);

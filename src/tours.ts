@@ -1,5 +1,15 @@
 export const tours = [
   {
+    id: 'labs', title: 'Labs',
+    stops: [
+      { id: 'scikit-learn-in-rust', prompt: 'Open the K-means notebook. Add a fourth shuttle stop. Do the riders save as much walking as they did with the third?' },
+      { id: 'tabrivet-rust-tabular-deep-learning', prompt: 'Find “What if 8 rings becomes 80?” Switch between the original and altered labels. Which loss gives the smaller error each time?' },
+      { id: 'CircuitBench', prompt: 'Run the first circuit and hold the pushbutton. Watch the input on D2 and the output on D8 as the LED lights up.' },
+      { id: 'spectralab-3d-oscilloscope', prompt: 'Open the phase cancellation lab. Turn B Phase until the green sum goes flat, then try 442 Hz and count the pulses.' },
+      { id: 'riftbound', prompt: 'Explore Emerald Frontier. Cross the river in the Skipper, then try swimming across in a new game. Listen for the difference in the radio reply.' },
+    ],
+  },
+  {
     id: 'agents', title: 'AI agents',
     stops: [
       { id: 'agents.md', prompt: 'Start with the instructions. Choose a coding assistant and find out which files it reads before a task.' },

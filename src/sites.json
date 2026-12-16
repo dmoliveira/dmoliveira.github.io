@@ -1,10 +1,14 @@
 {
+  "CircuitBench": {
+    "pushed": "2026-12-16T00:10:39Z",
+    "live": true
+  },
   "adk-travel-agent": {
     "pushed": "2026-12-13T06:53:44Z",
     "live": true
   },
   "agents.md": {
-    "pushed": "2026-12-13T06:53:45Z",
+    "pushed": "2026-12-16T00:42:05Z",
     "live": true
   },
   "ai-engineer-arena": {
@@ -80,7 +84,7 @@
     "live": true
   },
   "my-cv-public": {
-    "pushed": "2026-12-13T07:02:01Z",
+    "pushed": "2026-12-13T08:59:24Z",
     "live": true
   },
   "my_http_shortcuts": {
@@ -88,15 +92,23 @@
     "live": true
   },
   "my_opencode": {
-    "pushed": "2026-12-13T06:40:02Z",
+    "pushed": "2026-12-16T00:43:16Z",
     "live": true
   },
   "play-sudoku-online": {
     "pushed": "2026-12-13T06:59:05Z",
     "live": true
   },
+  "riftbound": {
+    "pushed": "2026-12-16T00:16:26Z",
+    "live": true
+  },
+  "scikit-learn-in-rust": {
+    "pushed": "2026-12-16T00:41:04Z",
+    "live": true
+  },
   "sixfold-arcade": {
-    "pushed": "2026-12-13T06:50:10Z",
+    "pushed": "2026-12-15T05:47:28Z",
     "live": true
   },
   "sk": {
@@ -105,6 +117,14 @@
   },
   "soroban-dojo": {
     "pushed": "2026-12-13T06:32:10Z",
+    "live": true
+  },
+  "spectralab-3d-oscilloscope": {
+    "pushed": "2026-12-16T00:40:50Z",
+    "live": true
+  },
+  "tabrivet-rust-tabular-deep-learning": {
+    "pushed": "2026-12-16T00:36:44Z",
     "live": true
   },
   "top-ai-courses": {

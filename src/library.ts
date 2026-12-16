@@ -113,7 +113,7 @@ function render() {
   const filtering = Boolean(category || query.value || tag);
   const count = visible.length;
   tour.disabled = count === 0;
-  shelf.update(visible);
+  shelf.update(visible, !filtering && sort.value === 'featured' && scope !== 'saved');
   const result = get('#result');
   result.textContent = `${count} project${count === 1 ? '' : 's'}${tag ? ` tagged “${tag}”` : ''}`;
   get('#reset').hidden = !filtering;

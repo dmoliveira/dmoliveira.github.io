@@ -202,9 +202,7 @@ export function createShelf<T extends Book>(onOpen: (book: T) => void) {
   function writeView(params: URLSearchParams) {
     if (reader.open && books.length) {
       params.set('view', '3d');
-      if (page || current() !== books[0] || params.has('book') || params.get('sort') === 'opened') {
-        params.set('book', current().id);
-      }
+      params.set('book', current().id);
     } else {
       params.delete('view');
       params.delete('book');
@@ -397,8 +395,9 @@ export function createShelf<T extends Book>(onOpen: (book: T) => void) {
     height = entry.contentRect.height;
     wake();
   }).observe(stage);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver(entries => {
+    // Scrolling to a card and moving the shelf into the reader can share a batch.
+    visible = entries.at(-1)!.isIntersecting;
     if (visible && !started) start();
     wake();
   }).observe(stage);
@@ -410,7 +409,7 @@ export function createShelf<T extends Book>(onOpen: (book: T) => void) {
   reduced.addEventListener('change', wake);
   document.addEventListener('visibilitychange', wake);
 
-  function update(matches: T[]) {
+  function update(matches: T[], showcase: boolean) {
     shelf.hidden = !matches.length;
     if (matches.length === books.length && matches.every((book, i) => book === books[i])) {
       if (page) folio.syncBookmark(current());
@@ -418,7 +417,9 @@ export function createShelf<T extends Book>(onOpen: (book: T) => void) {
     }
     const previous = reader.open && books.length ? current() : undefined;
     books = matches;
-    position = target = previous ? Math.max(0, books.indexOf(previous)) : 0;
+    // Frame the first three featured books together instead of wrapping to the last one.
+    const start = showcase && books.length >= 3 ? 1 : 0;
+    position = target = previous ? Math.max(0, books.indexOf(previous)) : start;
     setRotation(!reader.open || rotating);
     yaw = turn = .55;
     pitch = .17;

@@ -18,6 +18,7 @@ export type Pose = {
 };
 
 const cloth: Record<string, string> = {
+  'machine-learning': '#143644',
   agents: '#0b313d', 'computer-vision': '#124941', research: '#542b20', tools: '#1e3048',
   learning: '#513228', games: '#272551', personal: '#234738',
 };

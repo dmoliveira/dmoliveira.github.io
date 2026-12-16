@@ -14,6 +14,68 @@ coding-agent-observability:
   cover: observatory
   featured: true
 
+scikit-learn-in-rust:
+  title: Scikit-learn in Rust
+  headline: Scikit-learn in Rust – Interactive machine learning notebooks
+  artwork: A golden wireframe traces two density peaks against a mountain skyline.
+  category: machine-learning
+  description: Tune a model in 3D, then try the same data in Rust and Python.
+  summary: I’m reimplementing scikit-learn algorithms in Rust to study how they work. Interactive notebooks pair 3D models with Rust and Python examples you can run on the same data.
+  question: Can smoothing hide a second rush hour?
+  answer: Open the kernel density notebook. Each tick marks an arrival, and the two peaks show when most people arrive. Increase the bandwidth until the peaks merge. The arrival times stayed the same, but the wider smoothing window makes two busy periods look like one.
+  tags: [Rust, Python]
+  featured: true
+
+tabrivet-rust-tabular-deep-learning:
+  focus: 92
+  title: TabRivet
+  headline: TabRivet – Tabular deep learning in Rust
+  artwork: Threads in the colours of an abalone shell run through a wooden loom.
+  category: machine-learning
+  description: Train neural networks on CSV data and compare them with XGBoost.
+  summary: TabRivet is a Rust library and CLI for classification, regression and ranking on tabular data. Resume training mid-epoch and compare accuracy, latency and memory use with XGBoost.
+  question: What happens if someone types 80 instead of 8?
+  answer: In the abalone experiment, I multiplied every twentieth training label by ten. On the same 453 validation shells, switching from squared error to Huber loss cut the root mean squared error from 4.32 to 2.09 rings. On the original data, squared error won.
+  tags: [Rust, Deep learning]
+  featured: true
+
+# These lead Experiments and fill the second row in All projects.
+CircuitBench:
+  focus: 32
+  title: CircuitBench
+  headline: CircuitBench – Arduino Uno simulator and 3D breadboard
+  artwork: Jumper wires connect an Arduino Uno to a glowing LED on a breadboard.
+  category: learning
+  description: Wire a 3D breadboard, run Arduino firmware and trace the signals.
+  summary: CircuitBench runs Arduino Uno firmware on a simulated microcontroller in the browser. Build circuits on a 3D breadboard, measure current and decode SPI and I²C signals.
+  question: Why can an LED stay dark when the output pin is high?
+  answer: Run the first lab and hold the pushbutton. The LED lights up. Pause, disconnect the ground lead labelled W2 and try again. The scope still shows a high voltage on D8, but the meter reads zero current because the circuit has no return path.
+  tags: [Arduino, Electronics]
+
+spectralab-3d-oscilloscope:
+  focus: 29
+  title: SpectraLab
+  headline: SpectraLab – 3D oscilloscope and FFT spectrum analyser
+  artwork: A green sine wave and an amber frequency peak glow on an oscilloscope.
+  category: learning
+  description: Mix two signals and watch the waveform and frequency spectrum change.
+  summary: SpectraLab combines a 3D oscilloscope, signal generator and FFT spectrum analyser in the browser. Guided labs connect sound and signal processing to measurements on the instrument.
+  question: Can two identical notes cancel each other out?
+  answer: Open the phase cancellation lab. Both channels start with a 440 Hz sine wave of equal amplitude. Turn the phase of channel B to 180 degrees. Each peak now meets a trough, so the sum goes flat even though both generators are still running.
+  tags: [Signals, FFT]
+
+riftbound:
+  focus: 10
+  title: Riftbound
+  headline: Riftbound – Emerald Frontier, a 3D physics sandbox
+  artwork: An explorer looks across a river towards a broken ring floating above the valley.
+  category: games
+  description: Repair a bridge, drive across an island or share a world of your own.
+  summary: Riftbound is a single-player 3D physics sandbox built with Three.js. Explore Emerald Frontier, then use World Studio to change the terrain seed, weather and gravity and share the result by link.
+  question: Do I have to fix the bridge to reach the station?
+  answer: No. You can fit the loose deck into the gap, swim across the river or drive the Skipper through the shallows. Listen to the station’s first radio reply. The sound changes depending on how you made the crossing.
+  tags: [Three.js, Physics]
+
 my-cv-public:
   focus: 63
   title: Real-time computer vision
@@ -30,19 +92,6 @@ my-cv-public:
   cover: vision
   featured: true
 
-top-research-venues:
-  title: VenueAtlas
-  headline: VenueAtlas – AI conferences and journals
-  artwork: A globe on a library desk links research destinations with dotted arcs.
-  category: research
-  description: Find conferences and journals in AI, computing and data science.
-  summary: VenueAtlas helps researchers find conferences, journals and calls for papers in computer science, machine learning and data science.
-  question: Where could I submit a paper in my subfield?
-  answer: Start in the area explorer and follow the graph from your subfield to relevant venues. Compare past conference editions or journal issues, then check upcoming calls for papers. Confirm the deadline and submission requirements on the organiser’s site before submitting.
-  tags: [Research, Publications]
-  cover: atlas
-  featured: true
-
 ailoop:
   focus: 68
   title: ailoop
@@ -55,7 +104,17 @@ ailoop:
   answer: Put the work in a task file and define the loop in YAML. ailoop records its state as it runs, so you can pause the loop and resume from the saved position. The history and run statistics let you review the work without reconstructing it from terminal output.
   tags: [Python, Automation]
   cover: loop
-  featured: true
+
+llm-server:
+  title: Local LLM Server
+  headline: Local LLM Server for Apple Silicon
+  artwork: A glowing processor suspended above a compact computer.
+  category: agents
+  description: Run and manage language models on Apple Silicon with MLX.
+  summary: Local LLM Server manages open language models on Apple Silicon. It starts separate MLX-LM servers and keeps track of ports, cached models and logs.
+  question: Can I run two models on the same Mac?
+  answer: Yes, if their weights and memory caches fit. Give each model its own local port and check the memory estimate before starting it. The terminal and browser dashboard show which server owns each port, so you can inspect or stop one model independently.
+  tags: [MLX, Inference]
 
 agents.md:
   focus: 68
@@ -70,6 +129,18 @@ agents.md:
   tags: [Coding agents, Workflows]
   cover: playbook
 
+top-research-venues:
+  title: VenueAtlas
+  headline: VenueAtlas – AI conferences and journals
+  artwork: A globe on a library desk links research destinations with dotted arcs.
+  category: research
+  description: Find conferences and journals in AI, computing and data science.
+  summary: VenueAtlas helps researchers find conferences, journals and calls for papers in computer science, machine learning and data science.
+  question: Where could I submit a paper in my subfield?
+  answer: Start in the area explorer and follow the graph from your subfield to relevant venues. Compare past conference editions or journal issues, then check upcoming calls for papers. Confirm the deadline and submission requirements on the organiser’s site before submitting.
+  tags: [Research, Publications]
+  cover: atlas
+
 computing-awards-atlas:
   title: Computing Awards Atlas
   artwork: A gold medal with a circuit pattern and a blue ribbon.
@@ -80,17 +151,6 @@ computing-awards-atlas:
   answer: Choose an award and narrow the results by topic or decade. The table makes it easy to compare recipients across years. Switch to cards to explore individual contributions and follow references to the original work. Share the filtered URL to pass on a reading list.
   tags: [Computing, History]
   cover: awards
-
-llm-server:
-  title: Local LLM Server
-  headline: Local LLM Server for Apple Silicon
-  artwork: A glowing processor suspended above a compact computer.
-  category: agents
-  description: Run and manage language models on Apple Silicon with MLX.
-  summary: Local LLM Server manages open language models on Apple Silicon. It starts separate MLX-LM servers and keeps track of ports, cached models and logs.
-  question: Can I run two models on the same Mac?
-  answer: Yes, if their weights and memory caches fit. Give each model its own local port and check the memory estimate before starting it. The terminal and browser dashboard show which server owns each port, so you can inspect or stop one model independently.
-  tags: [MLX, Inference]
 
 codex-image-cli:
   focus: 18
@@ -148,29 +208,6 @@ ai-engineer-arena:
   answer: Pick a topic and start with an easy problem. Run the public tests against your solution, then compare your approach with the editorial. As you move to harder problems, check whether a correct solution also meets the performance constraints.
   tags: [Engineering, Practice]
 
-ai-events-australia:
-  focus: 62
-  title: AI Events Australia
-  artwork: A conference speaker and audience overlooking Sydney Harbour.
-  category: research
-  description: Find upcoming AI, data and software engineering events across Australia.
-  summary: AI Events Australia is a searchable calendar of Australian AI, machine learning, data science and software engineering meetups and conferences.
-  question: How do I find events near me on a specific day?
-  answer: Filter by city and topic, then open the month view. Each day shows the number of events on the local date. Select a day to see the matching talks and meetups, or share the date link with someone planning to join you.
-  tags: [Meetups, Conferences]
-
-top-ai-courses:
-  focus: 62
-  title: Top AI Courses
-  headline: Compare free and paid AI courses
-  artwork: A lecturer explains a neural network in a sunlit lecture theatre.
-  category: research
-  description: Compare free and paid AI courses, from the fundamentals to building applications.
-  summary: Top AI Courses is a directory of online courses in machine learning, generative AI and AI engineering, with side-by-side comparisons.
-  question: How do I compare free courses with paid options?
-  answer: Use the price filter to distinguish free courses from those that are free to audit. Narrow the list by schedule and certificate availability, then compare two or three options. You can share that comparison or save a shortlist in your browser.
-  tags: [Courses, AI]
-
 microgpt:
   title: microgpt Guide
   headline: microgpt Guide – GPT in Python, step by step
@@ -181,29 +218,6 @@ microgpt:
   question: How do I connect a GPT concept to the Python that implements it?
   answer: Pick a concept card to jump to the relevant lines in microgpt.py. The guided map keeps the explanation beside the source as you step through the code. You can share a link to a specific line range when discussing the implementation.
   tags: [GPT, Python]
-
-top-ai-engineering-companies:
-  title: AI & Engineering Companies
-  # The comparison table works without the third-party chart library.
-  previewPath: '?view=compare'
-  artwork: City towers reflect a golden sunset.
-  category: research
-  description: Explore engineering companies through maps, filters and study resources.
-  summary: AI & Engineering Companies maps technology companies to their engineering disciplines, headquarters and official technical resources.
-  question: Where can I find engineering teams working on a particular skill?
-  answer: Search by skill and compare the matching companies in the table. The radial tree and treemap show how they fit into wider groups. Follow a company’s engineering or AI links to read about its work directly from the team.
-  tags: [Careers, AI]
-
-top-uni:
-  title: Top Universities
-  headline: Top universities for AI and computer science
-  artwork: Students walk towards a clock tower on a university campus in autumn.
-  category: research
-  description: Compare universities for computer science, AI and data science.
-  summary: Top Universities is a directory of 200 universities for computer science, AI and data science. Search by research topic, lab or location.
-  question: How can I shortlist universities for a research topic?
-  answer: Search for a topic or lab name, then filter by region or country. Use the map to see where the matches are and the table to compare them. A rank band can narrow the list further when you want to explore institutions beyond the first few results.
-  tags: [Education, Research]
 
 my_http_shortcuts:
   focus: 61
@@ -239,17 +253,6 @@ sk:
   question: Where does sk store its entries?
   answer: It uses the macOS security utility to work with Keychain. Each entry has a key you can refer to from the terminal. The tool does not require a separate vault server or a cloud account, and you can rotate a value while keeping its key.
   tags: [Rust, macOS]
-
-homebrew-tap:
-  title: Homebrew Tap
-  headline: Homebrew tap for dmoliveira CLI tools
-  artwork: A shipping crate holds wrapped packages and a spanner.
-  category: tools
-  description: Install and update my command-line tools with Homebrew.
-  summary: My Homebrew Tap is a collection of package definitions for installing and updating command-line tools I maintain outside Homebrew’s core collection.
-  question: When do I need a separate Homebrew tap?
-  answer: A tap lets Homebrew find a package that is maintained in another repository. Add the tap using the installation instructions, then choose a formula from its list. Homebrew can check for updates alongside the rest of your installed tools.
-  tags: [macOS, CLI]
 
 # Experiments
 ai-poems:
@@ -386,3 +389,61 @@ everyday-strong:
   question: Can I adapt a workout to my current fitness level?
   answer: Yes. Choose a week and open a movement to see its instructions and an easier option. Tick off completed movements or log individual sets. You can also record walking or cycling separately, without a gym membership or account.
   tags: [Fitness, Tracker]
+
+# Reference material and supporting projects
+top-ai-courses:
+  focus: 62
+  title: Top AI Courses
+  headline: Compare free and paid AI courses
+  artwork: A lecturer explains a neural network in a sunlit lecture theatre.
+  category: learning
+  description: Compare free and paid AI courses, from the fundamentals to building applications.
+  summary: Top AI Courses is a directory of online courses in machine learning, generative AI and AI engineering, with side-by-side comparisons.
+  question: How do I compare free courses with paid options?
+  answer: Use the price filter to distinguish free courses from those that are free to audit. Narrow the list by schedule and certificate availability, then compare two or three options. You can share that comparison or save a shortlist in your browser.
+  tags: [Courses, AI]
+
+top-ai-engineering-companies:
+  title: AI & Engineering Companies
+  # The comparison table works without the third-party chart library.
+  previewPath: '?view=compare'
+  artwork: City towers reflect a golden sunset.
+  category: learning
+  description: Explore engineering companies through maps, filters and study resources.
+  summary: AI & Engineering Companies maps technology companies to their engineering disciplines, headquarters and official technical resources.
+  question: Where can I find engineering teams working on a particular skill?
+  answer: Search by skill and compare the matching companies in the table. The radial tree and treemap show how they fit into wider groups. Follow a company’s engineering or AI links to read about its work directly from the team.
+  tags: [Careers, AI]
+
+top-uni:
+  title: Top Universities
+  headline: Top universities for AI and computer science
+  artwork: Students walk towards a clock tower on a university campus in autumn.
+  category: learning
+  description: Compare universities for computer science, AI and data science.
+  summary: Top Universities is a directory of 200 universities for computer science, AI and data science. Search by research topic, lab or location.
+  question: How can I shortlist universities for a research topic?
+  answer: Search for a topic or lab name, then filter by region or country. Use the map to see where the matches are and the table to compare them. A rank band can narrow the list further when you want to explore institutions beyond the first few results.
+  tags: [Education, Research]
+
+ai-events-australia:
+  focus: 62
+  title: AI Events Australia
+  artwork: A conference speaker and audience overlooking Sydney Harbour.
+  category: learning
+  description: Browse an archive of Australian AI, data and engineering events.
+  summary: AI Events Australia is a searchable archive of Australian AI, machine learning, data science and software engineering meetups and conferences.
+  question: Which groups have organised talks on a topic near me?
+  answer: Filter the table by city and topic, then check the organisers of past events. Follow their links to find the group’s current programme.
+  tags: [Meetups, Conferences]
+
+homebrew-tap:
+  title: Homebrew Tap
+  headline: Homebrew tap for dmoliveira CLI tools
+  artwork: A shipping crate holds wrapped packages and a spanner.
+  category: personal
+  description: Install and update my command-line tools with Homebrew.
+  summary: My Homebrew Tap is a collection of package definitions for installing and updating command-line tools I maintain outside Homebrew’s core collection.
+  question: When do I need a separate Homebrew tap?
+  answer: A tap lets Homebrew find a package that is maintained in another repository. Add the tap using the installation instructions, then choose a formula from its list. Homebrew can check for updates alongside the rest of your installed tools.
+  tags: [macOS, CLI]

@@ -4,7 +4,7 @@ import { base, categories, cv, github, linkedin, name, projects, type Card } fro
 interface Props { project?: Card }
 const { project } = Astro.props;
 const title = `${project?.headline ?? 'AI engineering projects & developer tools'} · ${name}`;
-const description = project?.summary ?? `Explore ${name}’s AI agents, computer vision case studies, developer tools and research guides. Browse ${projects.length} projects with previews and source links.`;
+const description = project?.summary ?? `Explore ${name}’s machine learning projects, AI agents, computer vision and developer tools. Browse ${projects.length} projects with previews and source links.`;
 const url = base + (project?.detail ?? '/');
 const cover = project?.image ? `${base}/cards/${project.repo}.jpg` : `${base}/library.png?v=2`;
 const alt = project?.image ? project.alt || project.title : 'Project library, illustrated with the Melbourne skyline at dusk';
@@ -13,7 +13,7 @@ const site = { '@id': `${base}/#website` };
 const page = { '@id': `${url}#page`, name: title, description, url, inLanguage: 'en-AU', isPartOf: site, author, image: cover };
 const entities = [
   {
-    '@type': 'Person', ...author, name, url: cv, sameAs: [github, linkedin],
+    '@type': 'Person', ...author, name, url: cv, image: `${base}/diego.webp`, sameAs: [github, linkedin],
     jobTitle: 'Senior Engineering Manager / Principal AI', homeLocation: { '@type': 'City', name: 'Melbourne, Australia' },
   },
   { '@type': 'WebSite', ...site, name: `${name} · Project library`, url: `${base}/`, publisher: author },
